@@ -260,12 +260,11 @@ const links: Link[] = [
      -webkit-mask-clip: text limite le flou d'arrière-plan aux glyphes
      (Safari, Chrome) ; sans support, le texte reste lisible, sans flou. */
   .footer-heading-rest {
-    color: color-mix(in oklch, var(--foreground) 50%, transparent);
+    color: color-mix(in oklch, var(--foreground) 30%, transparent);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
     -webkit-mask-image: linear-gradient(#000 0 0);
     -webkit-mask-clip: text;
-    transition: color var(--duration-hover) ease;
   }
 
   @supports not (-webkit-mask-clip: text) {
@@ -273,12 +272,6 @@ const links: Link[] = [
       -webkit-backdrop-filter: none;
       backdrop-filter: none;
     }
-  }
-
-  .footer-root:has(.footer-cta-btn:hover) .footer-heading-rest,
-  .footer-root:has(.footer-cta-btn:focus-visible) .footer-heading-rest,
-  .footer-root.is-mesh-active .footer-heading-rest {
-    color: color-mix(in oklch, var(--foreground) 80%, transparent);
   }
 
   .footer-cta-container {
