@@ -166,3 +166,7 @@ En mode sombre, `background-muted` se pose à `oklch(17.5% 0 0)`, entre 14,5 % (
 ## Footer vitré (v1.17.0, opacité 30 % fixe en v1.17.1)
 
 La suite du titre du footer (après le « ? », par exemple « I'm here to help. ») n'est plus grise : blanc à 30 % d'opacité, avec un flou d'arrière-plan limité aux lettres (`backdrop-filter` + `-webkit-mask-clip: text`), comme un texte vitré posé sur le mesh. Elle ne change pas au survol du CTA. Sans support de `mask-clip: text`, le flou est retiré et le texte reste lisible. En mode sombre de la page, la bordure du cadre et celle du bouton passent du gris au noir. Le mode clair ne change pas.
+
+## Bump automatique des sites
+
+À chaque fusion sur `main` (hors `showcase/`, `README.md` et `.github/`), le workflow `Bump sites` épingle les 4 sites (portfolio, playground, cv, apps) sur ce commit : `package.json` et `pnpm-lock.yaml` (sha, intégrité, version), puis pousse sur leur `main`, ce qui redéploie chaque site sur Vercel. Un build en échec laisse la prod précédente en ligne. Il se relance à la main depuis l'onglet Actions (`workflow_dispatch`). Secret requis : `SITES_TOKEN`, jeton GitHub à grain fin avec « Contents : read and write » sur les 4 dépôts. Pour tester une modif en preview avant la prod, fusionner dans une branche du DS, pas dans `main`, et épingler un site dessus à la main.

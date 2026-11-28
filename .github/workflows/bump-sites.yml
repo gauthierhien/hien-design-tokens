@@ -1,0 +1,84 @@
+# À chaque fusion sur main, épingle les 4 sites sur ce commit du design system
+# et pousse sur leur main : Vercel redéploie chaque site. Un build Vercel en
+# échec laisse la prod précédente en ligne.
+# Secret requis : SITES_TOKEN, jeton GitHub à grain fin avec « Contents :
+# read and write » sur les 4 dépôts de sites.
+name: Bump sites
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "showcase/**"
+      - "README.md"
+      - ".github/**"
+  workflow_dispatch:
+
+concurrency:
+  group: bump-sites
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        site:
+          - hien-design-portfolio
+          - hien-design-playground
+          - hien-design-cv
+          - hien-design-apps
+    steps:
+      - name: Vérifier le secret
+        env:
+          SITES_TOKEN: ${{ secrets.SITES_TOKEN }}
+        run: |
+          if [ -z "$SITES_TOKEN" ]; then
+            echo "::error::Secret SITES_TOKEN manquant (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+        with:
+          path: ds
+
+      - uses: actions/checkout@v4
+        with:
+          repository: gauthierhien/${{ matrix.site }}
+          token: ${{ secrets.SITES_TOKEN }}
+          path: site
+
+      - name: Calculer l'intégrité du paquet
+        id: pkg
+        run: |
+          url="https://codeload.github.com/gauthierhien/hien-design-tokens/tar.gz/${GITHUB_SHA}"
+          for i in 1 2 3 4 5; do
+            curl -fsSL -o ds.tgz "$url" && gzip -t ds.tgz && break
+            sleep 10
+          done
+          gzip -t ds.tgz
+          echo "integrity=sha512-$(openssl dgst -sha512 -binary ds.tgz | base64 -w0)" >> "$GITHUB_OUTPUT"
+          echo "version=$(node -p "require('./ds/package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Épingler le site
+        run: node ds/.github/scripts/bump-site.mjs site "$GITHUB_SHA" "${{ steps.pkg.outputs.integrity }}" "${{ steps.pkg.outputs.version }}"
+
+      - name: Pousser
+        working-directory: site
+        env:
+          VERSION: ${{ steps.pkg.outputs.version }}
+        run: |
+          if git diff --quiet; then
+            echo "Rien à pousser."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Design tokens ${VERSION} (${GITHUB_SHA::7})" \
+            -m "Bump automatique depuis https://github.com/gauthierhien/hien-design-tokens/commit/${GITHUB_SHA}"
+          for i in 1 2 3; do
+            git push origin HEAD && exit 0
+            git pull --rebase origin HEAD
+          done
+          exit 1
