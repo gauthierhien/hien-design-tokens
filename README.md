@@ -163,6 +163,6 @@ En mode sombre (`data-theme`), `background-muted` passe de `oklch(14.5% 0 0)` à
 
 En mode sombre, `background-muted` se pose à `oklch(17.5% 0 0)`, entre 14,5 % (invisible) et 20,5 % (trop clair). Sur une page sombre et un appareil sans survol (téléphone, tablette tactile), le `MeshBackground` sombre reste en couleurs en permanence (classe `is-mesh-colors`, posée par `mesh.ts`) : sinon le footer se confond avec la page. Le survol, le desktop et le mode clair ne changent pas.
 
-## Footer vitré (v1.17.0)
+## Footer vitré (v1.17.0, opacité 30 % fixe en v1.17.1)
 
-La suite du titre du footer (après le « ? », par exemple « I'm here to help. ») n'est plus grise : blanc à 50 % d'opacité, avec un flou d'arrière-plan limité aux lettres (`backdrop-filter` + `-webkit-mask-clip: text`), comme un texte vitré posé sur le mesh. Au survol du CTA, elle monte à 80 %. Sans support de `mask-clip: text`, le flou est retiré et le texte reste lisible. En mode sombre de la page, la bordure du cadre et celle du bouton passent du gris au noir. Le mode clair ne change pas.
+La suite du titre du footer (après le « ? », par exemple « I'm here to help. ») n'est plus grise : blanc à 30 % d'opacité, avec un flou d'arrière-plan limité aux lettres (`backdrop-filter` + `-webkit-mask-clip: text`), comme un texte vitré posé sur le mesh. Elle ne change pas au survol du CTA. Sans support de `mask-clip: text`, le flou est retiré et le texte reste lisible. En mode sombre de la page, la bordure du cadre et celle du bouton passent du gris au noir. Le mode clair ne change pas.
