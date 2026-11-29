@@ -3,6 +3,7 @@ import Docs from "../layouts/Docs.astro";
 import Demo from "../components/Demo.astro";
 import SectionHeader from "@hien/design-tokens/SectionHeader.astro";
 import SectionImageWide from "@hien/design-tokens/SectionImageWide.astro";
+import SectionStatement from "@hien/design-tokens/SectionStatement.astro";
 import SectionImageGrid from "@hien/design-tokens/SectionImageGrid.astro";
 import app1 from "../assets/app-1.png";
 import app2 from "../assets/app-2.png";
@@ -11,7 +12,7 @@ import hero from "../assets/hero.jpg";
 
 <Docs
   title="Sections"
-  lead="The sites' page blocks: a header (tag, heading, text, all optional) combined with a wide image or an image grid. Vertical spacing between sections stays with the site."
+  lead="The sites' page blocks: a header (tag, heading, text, all optional) combined with a wide image or an image grid, and a large statement. Vertical spacing between sections stays with the site."
 >
   <Demo label="SectionHeader · tag, heading, text" bleed code={`<SectionHeader tag="Currently" heading="…" body="…" />`}>
     <div class="px-4">
@@ -23,6 +24,12 @@ import hero from "../assets/hero.jpg";
     <div class="px-4">
       <SectionHeader tag="Previously" heading="I crafted interfaces at Chanel" body={'The link follows the text, underlined, "Learn more" by default (use label to change it).'} link={{ href: "#", ariaLabel: "Learn more about Chanel" }} />
     </div>
+  </Demo>
+  <Demo label="SectionStatement · heading and text (manifesto)" bleed code={`<SectionStatement heading="…" body="…" />`}>
+    <SectionStatement heading="I create software for those who value simplicity." body="Apps you enjoy using, that stay out of your way. Crafted with care, for clarity and calm." />
+  </Demo>
+  <Demo label="SectionStatement · text only (under a hero image)" bleed code={`<SectionStatement body="…" />`}>
+    <SectionStatement body="Test responsive layouts at the exact size. Pick a device preset and Safari resizes its window so the page viewport matches it, to the pixel." />
   </Demo>
   <Demo label="SectionImageWide · wide image, header below (Module A)" bleed code={`<SectionImageWide image={img} tag="Currently" heading="…" body="…" />`}>
     <SectionImageWide image={hero} tag="Currently" heading="I help Sonepar build an AI-native product experience" body="The header only shows when it has content." />

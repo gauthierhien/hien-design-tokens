@@ -1,0 +1,35 @@
+---
+/**
+ * Section « grand texte » : une phrase forte en taille h2, sans badge ni
+ * image, alignée sur page-grid-content. heading et body sont optionnels :
+ * un manifeste (heading + body) ou une accroche seule (body), comme sous
+ * l'image hero d'apps.hien.design. Rien n'est rendu si les deux sont vides.
+ */
+export interface Props {
+  heading?: string | null;
+  body?: string | null;
+  class?: string;
+}
+
+const { heading, body, class: extraClass } = Astro.props;
+---
+
+{
+  (heading || body) && (
+    <section class:list={["px-4 w-full page-grid", extraClass]}>
+      <div class="page-grid-content text-left">
+        {heading && <h2 class="mb-0 text-balance">{heading}</h2>}
+        {body && (
+          <p
+            class:list={[
+              "mb-0 font-medium tracking-tighter text-h2 text-balance",
+              heading && "mt-6 md:mt-8",
+            ]}
+          >
+            {body}
+          </p>
+        )}
+      </div>
+    </section>
+  )
+}
