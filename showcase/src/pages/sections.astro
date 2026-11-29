@@ -31,6 +31,9 @@ import hero from "../assets/hero.jpg";
   <Demo label="SectionStatement · text only (under a hero image)" bleed code={`<SectionStatement body="…" />`}>
     <SectionStatement body="Test responsive layouts at the exact size. Pick a device preset and Safari resizes its window so the page viewport matches it, to the pixel." />
   </Demo>
+  <Demo label="SectionStatement · testimonial (centered, caption)" bleed code={`<SectionStatement quote align="center" body={'"…"'} caption="Name, Role @ Company" />`}>
+    <SectionStatement quote align="center" body={'"Gauthier is probably one of the best interface designers I have ever met."'} caption="Pierre-Eric Boulland, Experience & Design Director @ Sonepar" />
+  </Demo>
   <Demo label="SectionImageWide · wide image, header below (Module A)" bleed code={`<SectionImageWide image={img} tag="Currently" heading="…" body="…" />`}>
     <SectionImageWide image={hero} tag="Currently" heading="I help Sonepar build an AI-native product experience" body="The header only shows when it has content." />
   </Demo>

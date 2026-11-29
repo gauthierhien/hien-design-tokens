@@ -4,32 +4,62 @@
  * image, alignée sur page-grid-content. heading et body sont optionnels :
  * un manifeste (heading + body) ou une accroche seule (body), comme sous
  * l'image hero d'apps.hien.design. Rien n'est rendu si les deux sont vides.
+ *
+ * align="center" : centré dès md (à gauche sur mobile), pour une citation.
+ * caption : légende mono sous le texte (auteur d'un témoignage).
+ * quote : balisage de citation (figure, blockquote, figcaption) ; les
+ * guillemets restent dans le texte fourni.
  */
 export interface Props {
   heading?: string | null;
   body?: string | null;
+  caption?: string | null;
+  align?: "left" | "center";
+  quote?: boolean;
   class?: string;
 }
 
-const { heading, body, class: extraClass } = Astro.props;
+const {
+  heading,
+  body,
+  caption,
+  align = "left",
+  quote = false,
+  class: extraClass,
+} = Astro.props;
+const Wrapper = quote ? "figure" : "div";
+const Text = quote ? "blockquote" : "div";
+const Caption = quote ? "figcaption" : "div";
 ---
 
 {
   (heading || body) && (
     <section class:list={["px-4 w-full page-grid", extraClass]}>
-      <div class="page-grid-content text-left">
-        {heading && <h2 class="mb-0 text-balance">{heading}</h2>}
-        {body && (
-          <p
-            class:list={[
-              "mb-0 font-medium tracking-tighter text-h2 text-balance",
-              heading && "mt-6 md:mt-8",
-            ]}
-          >
-            {body}
-          </p>
+      <Wrapper
+        class:list={[
+          "page-grid-content m-0 text-left",
+          align === "center" && "md:text-center",
+        ]}
+      >
+        <Text class="m-0">
+          {heading && <h2 class="mb-0 text-balance">{heading}</h2>}
+          {body && (
+            <p
+              class:list={[
+                "mb-0 font-medium tracking-tighter text-h2 text-balance",
+                heading && "mt-6 md:mt-8",
+              ]}
+            >
+              {body}
+            </p>
+          )}
+        </Text>
+        {caption && (
+          <Caption class="mt-6 md:mt-8">
+            <span class="text-foreground">{caption}</span>
+          </Caption>
         )}
-      </div>
+      </Wrapper>
     </section>
   )
 }
