@@ -143,10 +143,10 @@ See [DESIGN.md](./DESIGN.md) for machine-readable tokens and brand rationale ([d
 
 ## Versioning
 
-1. Bump `version` in `package.json`.
-2. Commit, push `main`.
-3. Tag and push: `git tag vX.Y.Z && git push origin vX.Y.Z`
-4. Point apps at the new tag: `pnpm add github:gauthierhien/hien-design-tokens#vX.Y.Z`
+1. Bump `version` in `package.json` in the PR.
+2. Merge into `main`. Two workflows run:
+   - `Tag release` (`.github/workflows/tag-release.yml`) creates the `vX.Y.Z` tag on the merge commit if it does not exist yet. Nothing to tag by hand.
+   - `Bump sites` pins the four sites on the merge commit and pushes their `main`.
 
 ## Polices (v1.13.0)
 
