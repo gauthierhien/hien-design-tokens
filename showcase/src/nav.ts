@@ -19,7 +19,7 @@ export const nav: { title: string; items: NavItem[] }[] = [
       { href: "/buttons", label: "Buttons", description: "Full-width pill, overlay, compact." },
       { href: "/badges", label: "Badges", description: "Uppercase mono tag." },
       { href: "/images", label: "Images", description: "Wide image, square image, caption, link, lightbox." },
-      { href: "/sections", label: "Sections", description: "Header, wide image, image grid." },
+      { href: "/sections", label: "Sections", description: "Header, statement, wide image, image grid." },
       { href: "/carousel", label: "Carousel", description: "Slides that bleed past the grid." },
     ],
   },

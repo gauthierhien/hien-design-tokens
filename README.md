@@ -59,6 +59,7 @@ Autres composants (v1.4.0) :
 | `ImageWide.astro` | Image large (carrée sur mobile, 16:9 dès md), légende et lien optionnels, ou Lightbox | `image`, `alt`, `caption`, `href`, `target`, `fit` (`contain`, `cover`), `padding`, `responsive`, `lightbox` |
 | `ImageSquare.astro` | Image carrée, légende et lien optionnels, ou Lightbox | mêmes props qu'ImageWide |
 | `SectionHeader.astro` | En-tête de section : badge, titre, texte (tous optionnels), lien « Learn more » vers une page détail, slot `aside` | `tag`, `heading`, `body`, `link` (`href`, `label`, `ariaLabel`, `target`), `bleed` |
+| `SectionStatement.astro` | Section grand texte (taille h2) sur `page-grid-content` : manifeste, accroche sous un hero, ou témoignage centré avec légende | `heading`, `body` (optionnels), `caption`, `align` (`left`, `center` dès md), `quote` (figure + blockquote), `class` |
 | `SectionImageWide.astro` | Section image large + en-tête dessus ou dessous (Module A) | `image`, `fit`, `caption`, `href`, `tag`, `heading`, `body`, `link`, `headerPosition` |
 | `SectionImageGrid.astro` | Section grille d'images (1 image : large ; sinon carrés), visionneuse, pilule « + » (Modules B et D, médias du playground) | `items` (images ou `{ image, caption, href }`), `columns`, `lightbox`, `cta`, `tag`, `heading`, `body`, `link` |
 | `Lightbox.astro` | Visionneuse plein écran | `id`, `images` |
