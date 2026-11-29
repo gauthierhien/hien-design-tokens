@@ -49,6 +49,9 @@ import hero from "../assets/hero.jpg";
   <Demo label="SectionImageGrid · several square images, lightbox on click (Module B)" bleed code={`<SectionImageGrid tag="…" heading="…" body="…" items={[img1, img2]} lightbox />`}>
     <SectionImageGrid tag="Side-projects" heading="Square images" body="A single image becomes a wide image." items={[app1, app2]} lightbox />
   </Demo>
+  <Demo label="SectionImageGrid · photos edge to edge (fit cover)" bleed code={`<SectionImageGrid heading="…" items={[photo1, photo2]} fit="cover" lightbox />`}>
+    <SectionImageGrid heading="Photos, no padding" body="fit=&quot;cover&quot; fills each square. Keep contain (default) for app screenshots." items={[hero, hero]} fit="cover" lightbox />
+  </Demo>
   <Demo label="SectionImageGrid · with a link to the detail page (Module B)" bleed code={`<SectionImageGrid tag="…" heading="…" body="…" items={[img1, img2]} lightbox
   link={{ href: "/chanel", label: "See the project" }} />`}>
     <SectionImageGrid tag="Previously" heading="I crafted interfaces at Chanel" body="Change the link text with label." items={[app2, app1]} lightbox link={{ href: "#", label: "See the project" }} />
