@@ -70,16 +70,8 @@ const hoverLabel = href.startsWith("mailto:")
   : undefined;
 const creditText = credit || "Designed & built by Gauthier Hien in Paris, France";
 
-// Les liens relatifs vers la page courante sont masqués.
-// build.format "directory" : le pathname peut finir par un slash.
-const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
-const isCurrent = (target: string) => {
-  if (!target.startsWith("/")) return false;
-  const path = target.replace(/\/+$/, "") || "/";
-  return path === "/"
-    ? currentPath === "/"
-    : currentPath === path || currentPath.startsWith(`${path}/`);
-};
+// Le footer est identique sur toutes les pages d'un site : aucun lien ne
+// disparaît selon la page courante.
 const siteRoots = Object.values(SITES);
 const isSiteLink = (href: string) =>
   siteRoots.some((root) => href.replace(/\/+$/, "") === root);
@@ -98,7 +90,7 @@ const links: Link[] = [
         { label: "LinkedIn", href: "https://www.linkedin.com/in/gauthierhien/" },
         { label: "Mail", href: "mailto:gauthier@hien.design" },
       ]),
-].filter((link) => !isCurrent(link.href) && !(showSiteNav && isSiteLink(link.href)));
+].filter((link) => !(showSiteNav && isSiteLink(link.href)));
 ---
 
 <footer class="footer-root theme-dark text-foreground p-4" data-mesh-root>
