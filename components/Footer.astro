@@ -85,8 +85,9 @@ const isSiteLink = (href: string) =>
   siteRoots.some((root) => href.replace(/\/+$/, "") === root);
 const internalLinks: Link[] = showSiteNav
   ? siteNav
+      // Le site courant n'est jamais listé : le logo ramène déjà à son accueil.
+      .filter((link) => link.site !== currentSite)
       .map((link) => ({ label: link.label, href: siteHref(link.site, currentSite) }))
-      .filter((link) => !isCurrent(link.href))
   : [];
 // Avec la navigation entre sites, un lien du CMS vers l'accueil d'un site ferait doublon.
 const links: Link[] = [

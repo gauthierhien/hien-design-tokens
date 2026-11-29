@@ -45,7 +45,7 @@ const footer = await getEntry("footer-data", "index");
 <Footer currentSite="playground" {...footer?.data} />
 ```
 
-- `currentSite` (`home`, `playground`, `apps`, `cv`) : le logo et la navigation entre sites pointent en relatif vers le site courant, en absolu vers les autres (`@hien/design-tokens/sites`).
+- `currentSite` (`home`, `playground`, `apps`, `cv`) : le logo pointe en relatif vers le site courant ; la navigation entre sites du footer liste les trois autres sites, en absolu, jamais le site courant (depuis v1.20.0) (`@hien/design-tokens/sites`).
 - Header : `tagline`, `logo` (image du CMS) ou `logoSrc` (défaut `/gauthier-hien-logo.svg`), `logoAlt`, `logoHref`.
 - Footer : `availabilityLabel`, `isAvailable` (décoché : ligne masquée), `heading` (un « ? » coupe le titre, la suite passe en blanc translucide et vitré), `ctaLabel`, `ctaEmail` ou `ctaHref`, `navLinks`, `credit`. Options de structure : `showSiteNav` (navigation Portfolio, Playground, Indie Apps, CV ; les `navLinks` du CMS, LinkedIn et Mail par défaut, forment un second groupe en dessous, sans doublon vers l'accueil d'un site), `homeLink` (lien Home en tête des liens du CMS), `externalInNewTab`, `showTime` (heure de Paris), `meshFixed` (fond fixé au viewport). Slot `background` : remplace le mesh par un autre calque, sur le même fond noir. Les liens relatifs vers la page courante sont masqués.
 - Peer dependencies côté site : `astro`, `@keystatic/core`, `@lucide/astro`, `@paper-design/shaders`, `swiper` (pour le Carousel).
@@ -167,6 +167,10 @@ En mode sombre, `background-muted` se pose à `oklch(17.5% 0 0)`, entre 14,5 % (
 ## Footer vitré (v1.17.0, opacité 30 % fixe en v1.17.1)
 
 La suite du titre du footer (après le « ? », par exemple « I'm here to help. ») n'est plus grise : blanc à 30 % d'opacité, avec un flou d'arrière-plan limité aux lettres (`backdrop-filter` + `-webkit-mask-clip: text`), comme un texte vitré posé sur le mesh. Elle ne change pas au survol du CTA. Sans support de `mask-clip: text`, le flou est retiré et le texte reste lisible. En mode sombre de la page, la bordure du cadre et celle du bouton passent du gris au noir. Le mode clair ne change pas.
+
+## Footer sans lien vers le site courant (v1.20.0)
+
+La navigation entre sites du footer ne liste plus le site où l'on se trouve, sur aucune page (avant, il n'était masqué que sur l'accueil). Le logo du header ramène déjà à l'accueil du site.
 
 ## Bump automatique des sites
 
