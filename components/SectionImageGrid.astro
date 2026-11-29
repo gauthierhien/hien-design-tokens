@@ -6,6 +6,8 @@
  * avoir une légende et un lien. lightbox : un clic ouvre la visionneuse.
  * cta : pilule « + » posée sur un dégradé en bas de la grille.
  * link : lien « Learn more » vers une page détail, à la suite du texte.
+ * fit : contain (défaut, image entière avec de l'air, pour les captures
+ * d'écran) ou cover (bord à bord, pour les photos).
  * Modules B et D du portfolio, médias des pages projet du playground.
  */
 import type { ImageMetadata } from "astro";
@@ -32,6 +34,8 @@ export interface Props {
   /** Lien « Learn more » après le texte (page détail). */
   link?: SectionLink | null;
   columns?: 2 | 3 | 4;
+  /** contain : image entière avec de l'air autour ; cover : bord à bord. */
+  fit?: "contain" | "cover";
   lightbox?: boolean;
   cta?: { label?: string | null; href?: string | null } | null;
   class?: string;
@@ -44,6 +48,7 @@ const {
   body,
   link,
   columns = 2,
+  fit = "contain",
   lightbox = false,
   cta,
   class: extraClass,
@@ -84,6 +89,7 @@ const hasHeader = Boolean(tag || heading || body || link?.href);
             alt: altOf(item, index),
             caption: item.caption,
             href: item.href,
+            fit,
             lightbox: lightbox ? { id: lightboxId, index } : null,
           };
           return single ? <ImageWide {...shared} /> : <ImageSquare {...shared} />;
