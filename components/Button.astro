@@ -8,20 +8,32 @@
  * - "overlay" : posé sur une image ou sur le fond animé, texte clair.
  * - "compact" : pilule courte sur fond muted, libellé en texte courant,
  *   petite pastille (le « + » des grilles d'images du portfolio).
- * icon : "arrow" (défaut) ou "plus".
+ * - "secondary" : même gabarit que outline, en plus discret, à poser sous
+ *   un bouton principal. Fond muted sans filet au repos, filet encre au
+ *   survol et au focus, fond un peu plus soutenu à l'appui, pastille
+ *   claire cerclée. S'adapte au mode sombre.
+ * icon : "arrow" (défaut), "plus" ou "copy". Le slot "icon" remplace l'icône.
+ * mono : libellé en Geist Mono, un cran plus petit (une commande à copier).
+ * as="button" : rend un <button type="button"> (action sur la page, pas
+ *   un lien). Les attributs en plus (id, data-*, aria-*) passent tels quels.
  * size : "md" (pastille 48 à 64 px) ou "lg" (64 à 96 px, celui du footer).
  * Sans href (ou disabled), rendu inactif. target="_blank" ajoute rel noopener.
  * meshTrigger : déclenche la transition du fond animé (MeshBackground).
  */
-import { ArrowRight, Plus } from "@lucide/astro";
+import { ArrowRight, Copy, Plus } from "@lucide/astro";
 
 export interface Props {
   href?: string | null;
   label: string;
   /** Libellé affiché au survol, ex. l'adresse email. */
   hoverLabel?: string;
-  variant?: "outline" | "overlay" | "compact";
-  icon?: "arrow" | "plus";
+  variant?: "outline" | "overlay" | "compact" | "secondary";
+  icon?: "arrow" | "plus" | "copy";
+  /** Libellé en Geist Mono, un cran plus petit (commande à copier). */
+  mono?: boolean;
+  /** "button" : <button type="button"> au lieu d'un lien. */
+  as?: "a" | "button";
+  [key: string]: unknown;
   size?: "md" | "lg";
   disabled?: boolean;
   target?: string;
@@ -41,13 +53,18 @@ const {
   target,
   download = false,
   meshTrigger = false,
+  mono = false,
+  as,
   class: extraClass,
+  ...rest
 } = Astro.props;
 
 const overlay = variant === "overlay";
 const compact = variant === "compact";
-const Icon = icon === "plus" ? Plus : ArrowRight;
-const inactive = disabled || !href;
+const secondary = variant === "secondary";
+const Icon = icon === "plus" ? Plus : icon === "copy" ? Copy : ArrowRight;
+const isButton = as === "button";
+const inactive = disabled || (!href && !isButton);
 const resolvedTarget = target;
 
 const classes = [
@@ -57,26 +74,40 @@ const classes = [
   !compact &&
     (overlay
       ? "is-overlay border-background/40 bg-transparent text-background"
-      : "is-outline border-border"),
+      : secondary
+        ? "is-secondary border-transparent bg-background-muted text-foreground"
+        : "is-outline border-border"),
+  isButton && "cursor-pointer text-left",
   inactive && "opacity-70 pointer-events-none",
   extraClass,
 ];
 const disc = [
   "aspect-square h-auto flex items-center justify-center rounded-full shrink-0",
   compact ? "w-10" : size === "lg" ? "w-16 md:w-24" : "w-12 md:w-16",
-  overlay ? "bg-background" : "bg-foreground",
+  overlay || secondary ? "bg-background" : "bg-foreground",
+  secondary && "hd-button-disc border border-border",
 ];
 const iconSize = size === "lg" && !compact ? 32 : 24;
-const iconColor = overlay ? "var(--foreground)" : "var(--background)";
-const Tag = inactive ? "div" : "a";
+const iconColor =
+  overlay || secondary ? "var(--foreground)" : "var(--background)";
+const Tag = isButton ? "button" : inactive ? "div" : "a";
+const labelClass = [
+  "hd-button-label text-left mb-0 pl-2 md:pl-4",
+  mono
+    ? "min-w-0 font-mono font-light text-sm md:text-body lg:text-lead [overflow-wrap:anywhere]"
+    : "font-sans font-normal tracking-tight text-h4",
+];
 ---
 
 <Tag
   class:list={classes}
-  href={inactive ? undefined : href}
-  target={inactive ? undefined : resolvedTarget}
-  rel={!inactive && resolvedTarget === "_blank" ? "noopener noreferrer" : undefined}
-  download={!inactive && download ? "" : undefined}
+  {...rest}
+  type={isButton ? "button" : undefined}
+  disabled={isButton && disabled ? true : undefined}
+  href={inactive || isButton ? undefined : href}
+  target={inactive || isButton ? undefined : resolvedTarget}
+  rel={!inactive && !isButton && resolvedTarget === "_blank" ? "noopener noreferrer" : undefined}
+  download={!inactive && !isButton && download ? "" : undefined}
   aria-disabled={inactive ? "true" : undefined}
   data-mesh-trigger={meshTrigger ? "" : undefined}
   data-default-label={hoverLabel ? label : undefined}
@@ -85,12 +116,16 @@ const Tag = inactive ? "div" : "a";
   {
     compact ? (
       <p class="hd-button-label">{label}</p>
+    ) : secondary || mono || isButton ? (
+      <span class:list={labelClass}>{label}</span>
     ) : (
       <h4 class="hd-button-label text-left mb-0 pl-2 md:pl-4">{label}</h4>
     )
   }
-  <span class:list={disc}>
-    <Icon size={iconSize} stroke-width={1} color={iconColor} />
+  <span class:list={disc} aria-hidden="true">
+    <slot name="icon">
+      <Icon size={iconSize} stroke-width={1} color={iconColor} />
+    </slot>
   </span>
 </Tag>
 
@@ -107,6 +142,32 @@ const Tag = inactive ? "div" : "a";
   .hd-button.is-outline:focus-visible,
   :global(.is-mesh-active) .hd-button.is-outline[data-mesh-trigger] {
     border-color: var(--foreground);
+  }
+
+  /* Secondaire : fond muted sans filet au repos, filet encre au survol,
+     anneau de focus clavier bien visible, fond plus soutenu à l'appui. */
+  .hd-button.is-secondary {
+    transition:
+      border-color var(--duration-hover) ease,
+      background-color var(--duration-hover) ease;
+  }
+
+  .hd-button.is-secondary:hover,
+  .hd-button.is-secondary:focus-visible {
+    border-color: var(--foreground);
+  }
+
+  .hd-button.is-secondary:focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 3px;
+  }
+
+  .hd-button.is-secondary:active {
+    background-color: color-mix(
+      in oklch,
+      var(--background-muted),
+      var(--foreground) 8%
+    );
   }
 
   .hd-button.is-overlay:hover,
