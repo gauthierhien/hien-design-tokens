@@ -16,6 +16,7 @@
  * mono : libellé en Geist Mono à la taille du texte courant : text-body
  *   (16 px) dès md, text-strong (14 px) sur mobile. Une commande à copier,
  *   nettement plus discrète que le libellé h4 du bouton principal.
+ *   Interlignage serré (leading-tight) si la commande passe sur deux lignes.
  * as="button" : rend un <button type="button"> (action sur la page, pas
  *   un lien). Les attributs en plus (id, data-*, aria-*) passent tels quels.
  * size : "md" (pastille 48 à 64 px) ou "lg" (64 à 96 px, celui du footer).
@@ -96,7 +97,7 @@ const Tag = isButton ? "button" : inactive ? "div" : "a";
 const labelClass = [
   "hd-button-label text-left mb-0 pl-2 md:pl-4",
   mono
-    ? "min-w-0 font-mono font-light text-strong md:text-body [overflow-wrap:anywhere]"
+    ? "min-w-0 font-mono font-light text-strong md:text-body leading-tight [overflow-wrap:anywhere]"
     : "font-sans font-normal tracking-tight text-h4",
 ];
 ---
