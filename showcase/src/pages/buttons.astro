@@ -6,7 +6,7 @@ import { Image } from "astro:assets";
 import hero from "../assets/hero.jpg";
 ---
 
-<Docs title="Buttons" lead="The full-width pill behind Full resume, Get in touch and Download on the App Store, and its compact version.">
+<Docs title="Buttons" lead="The full-width pill behind Full resume, Get in touch and Download on the App Store, its quieter secondary version and its compact version.">
   <Demo label="outline, md (default)" code={`<Button href="https://cv.hien.design" label="Full resume" />`}>
     <Button href="https://cv.hien.design" label="Full resume" />
   </Demo>
@@ -24,7 +24,48 @@ import hero from "../assets/hero.jpg";
       </div>
     </div>
   </Demo>
+  <Demo label="secondary, under a main button" code={`<Button href="…" label="Download for Mac" />
+<Button href="…" label="Release notes" variant="secondary" />`}>
+    <div class="flex flex-col gap-3">
+      <Button href="https://apps.hien.design" label="Download for Mac" />
+      <Button href="https://apps.hien.design" label="Release notes" variant="secondary" />
+    </div>
+  </Demo>
+  <Demo label="secondary, mono, copy to clipboard (button)" code={`<Button as="button" label="brew install gauthierhien/tap/touche" variant="secondary" mono icon="copy" data-copy="brew install gauthierhien/tap/touche" aria-label="Copy the Homebrew command" />`}>
+    <div class="flex flex-col gap-3">
+      <Button href="https://apps.hien.design" label="Download for Mac" />
+      <Button
+        as="button"
+        label="brew install gauthierhien/tap/touche"
+        variant="secondary"
+        mono
+        icon="copy"
+        data-copy="brew install gauthierhien/tap/touche"
+        aria-label="Copy the Homebrew command"
+      />
+    </div>
+  </Demo>
+  <Demo label="secondary, dark surface (.theme-dark)" code={`<div class="theme-dark bg-background">…</div>`}>
+    <div class="theme-dark bg-background p-4 md:p-8 flex flex-col gap-3">
+      <Button href="https://apps.hien.design" label="Download for Mac" />
+      <Button as="button" label="brew install gauthierhien/tap/touche" variant="secondary" mono icon="copy" data-copy="brew install gauthierhien/tap/touche" aria-label="Copy the Homebrew command" />
+    </div>
+  </Demo>
   <Demo label="compact, plus icon (portfolio image grids)" code={`<Button href="…" label="See all projects" variant="compact" icon="plus" />`}>
     <Button href="https://playground.hien.design" label="See all projects" variant="compact" icon="plus" />
   </Demo>
 </Docs>
+
+<script>
+  // Showcase only: copy the command, then say so for 2 s.
+  document.querySelectorAll<HTMLButtonElement>("button[data-copy]").forEach((btn) => {
+    const label = btn.querySelector(".hd-button-label");
+    const text = btn.dataset.copy ?? "";
+    btn.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(text);
+      if (!label) return;
+      label.textContent = "Copied";
+      setTimeout(() => (label.textContent = text), 2000);
+    });
+  });
+</script>
