@@ -13,7 +13,9 @@
  *   survol et au focus, fond un peu plus soutenu à l'appui, pastille
  *   claire cerclée. S'adapte au mode sombre.
  * icon : "arrow" (défaut), "plus" ou "copy". Le slot "icon" remplace l'icône.
- * mono : libellé en Geist Mono, un cran plus petit (une commande à copier).
+ * mono : libellé en Geist Mono à la taille du texte courant : text-body
+ *   (16 px) dès md, text-strong (14 px) sur mobile. Une commande à copier,
+ *   nettement plus discrète que le libellé h4 du bouton principal.
  * as="button" : rend un <button type="button"> (action sur la page, pas
  *   un lien). Les attributs en plus (id, data-*, aria-*) passent tels quels.
  * size : "md" (pastille 48 à 64 px) ou "lg" (64 à 96 px, celui du footer).
@@ -29,7 +31,7 @@ export interface Props {
   hoverLabel?: string;
   variant?: "outline" | "overlay" | "compact" | "secondary";
   icon?: "arrow" | "plus" | "copy";
-  /** Libellé en Geist Mono, un cran plus petit (commande à copier). */
+  /** Libellé en Geist Mono, taille texte courant (commande à copier). */
   mono?: boolean;
   /** "button" : <button type="button"> au lieu d'un lien. */
   as?: "a" | "button";
@@ -94,7 +96,7 @@ const Tag = isButton ? "button" : inactive ? "div" : "a";
 const labelClass = [
   "hd-button-label text-left mb-0 pl-2 md:pl-4",
   mono
-    ? "min-w-0 font-mono font-light text-sm md:text-body lg:text-lead [overflow-wrap:anywhere]"
+    ? "min-w-0 font-mono font-light text-strong md:text-body [overflow-wrap:anywhere]"
     : "font-sans font-normal tracking-tight text-h4",
 ];
 ---
