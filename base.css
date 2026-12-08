@@ -56,7 +56,8 @@
 
   ::selection {
     background: var(--accent);
-    color: var(--foreground);
+    /* Pas --foreground : blanc en mode sombre, illisible sur le citron. */
+    color: var(--accent-foreground);
     text-shadow: none;
   }
 }

@@ -208,7 +208,7 @@ continuous animation. Scripts read breakpoints from
 ## Elevation & Depth
 
 Nearly flat. Separate elements with fine `border` / outline, not drop shadows.
-CSS selection: background `accent`, text `foreground`.
+CSS selection: background `accent`, text `accent-foreground` (always dark, so it stays readable in dark mode).
 
 ## Shapes
 

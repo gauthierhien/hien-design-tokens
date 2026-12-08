@@ -7,6 +7,7 @@ export const colors = [
   { token: "foreground-muted", utility: "bg-muted", note: "Captions, secondary text" },
   { token: "accent", utility: "bg-accent", note: "Emphasis, selection" },
   { token: "accent-hover", utility: "bg-accent-hover", note: "Hover on accent moments" },
+  { token: "accent-foreground", utility: "text-accent-foreground", note: "Text on the accent (selection), dark in both themes" },
   { token: "border", utility: "bg-border", note: "Hairlines, separation" },
   { token: "status", utility: "bg-status", note: "Availability LED" },
 ];

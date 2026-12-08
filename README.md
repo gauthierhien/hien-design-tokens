@@ -54,7 +54,7 @@ Autres composants (v1.4.0) :
 
 | Import | Rôle | Props principales |
 | --- | --- | --- |
-| `Button.astro` | Bouton pilule pleine largeur, pastille flèche ; `secondary` (v1.22.0) : même gabarit en plus discret, sous un bouton principal | `href`, `label`, `hoverLabel`, `variant` (`outline`, `overlay`, `compact`, `secondary`), `icon` (`arrow`, `plus`, `copy`, ou slot `icon`), `mono`, `as` (`button` : action sans lien, attributs `data-*`/`aria-*` transmis), `size` (`md`, `lg`), `target`, `meshTrigger` |
+| `Button.astro` | Bouton pilule pleine largeur, pastille flèche ; `secondary` (v1.22.0) : même gabarit en plus discret, sous un bouton principal, pastille sans filet (v1.23.0) | `href`, `label`, `hoverLabel`, `variant` (`outline`, `overlay`, `compact`, `secondary`), `icon` (`arrow`, `plus`, `copy`, ou slot `icon`), `mono`, `as` (`button` : action sans lien, attributs `data-*`/`aria-*` transmis), `size` (`md`, `lg`), `target`, `meshTrigger` |
 | `Tag.astro` | Badge mono en capitales | slot, `class` (défaut `mb-4`) |
 | `ImageWide.astro` | Image large (carrée sur mobile, 16:9 dès md), légende et lien optionnels, ou Lightbox | `image`, `alt`, `caption`, `href`, `target`, `fit` (`contain`, `cover`), `padding`, `responsive`, `lightbox` |
 | `ImageSquare.astro` | Image carrée, légende et lien optionnels, ou Lightbox | mêmes props qu'ImageWide |
