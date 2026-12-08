@@ -34,6 +34,7 @@
   --color-foreground: var(--foreground);
   --color-muted: var(--foreground-muted);
   --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
   --color-accent-hover: var(--accent-hover);
   --color-border: var(--border);
   --color-status: var(--status);
@@ -91,6 +92,9 @@
   --foreground-muted: oklch(70.8% 0 0);
   --accent: oklch(0.9402 0.205 113.88);
   --accent-hover: oklch(0.5541 0.1539 40.04);
+  /* Texte posé sur l'accent (sélection), toujours sombre : le citron est
+     clair dans les deux thèmes, même valeur en mode sombre. */
+  --accent-foreground: oklch(20.5% 0 0);
   --border: oklch(92.2% 0 0);
   --status: oklch(0.7227 0.192 149.58);
 }
@@ -146,6 +150,7 @@
   --foreground-muted: oklch(43.9% 0 0);
   --accent: oklch(0.9402 0.205 113.88);
   --accent-hover: oklch(0.5541 0.1539 40.04);
+  --accent-foreground: oklch(20.5% 0 0);
   --border: oklch(26.9% 0 0);
   --status: oklch(0.7227 0.192 149.58);
 }
@@ -159,6 +164,7 @@
     --foreground-muted: oklch(43.9% 0 0);
     --accent: oklch(0.9402 0.205 113.88);
     --accent-hover: oklch(0.5541 0.1539 40.04);
+    --accent-foreground: oklch(20.5% 0 0);
     --border: oklch(26.9% 0 0);
     --status: oklch(0.7227 0.192 149.58);
   }
@@ -172,6 +178,7 @@
   --foreground-muted: oklch(43.9% 0 0);
   --accent: oklch(0.9402 0.205 113.88);
   --accent-hover: oklch(0.5541 0.1539 40.04);
+  --accent-foreground: oklch(20.5% 0 0);
   --border: oklch(26.9% 0 0);
   --status: oklch(0.7227 0.192 149.58);
 
