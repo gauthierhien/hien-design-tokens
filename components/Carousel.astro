@@ -5,6 +5,11 @@
  * qui débordent de la grille. Chaque slide est une vignette 16:9 (carrée sur
  * mobile), une ImageWide avec légende et lien optionnels. Une slide sur deux est
  * décalée vers le bas en 2xl.
+ *
+ * align : "modules" (défaut) cale l'en-tête et la première slide sur la grille
+ * à 6 colonnes de la home du portfolio ; "page" les cale sur `page-grid-content`
+ * (8 colonnes + marge de 16px), pour une page de contenu dont les sections
+ * au-dessus utilisent `page-grid`.
  * Dépendance côté site : swiper (>= 11).
  */
 import type { ImageMetadata } from "astro";
@@ -29,10 +34,11 @@ export interface Props {
   body?: string | null;
   /** Lien « Learn more » après le texte (page détail). */
   link?: SectionLink | null;
+  align?: "modules" | "page";
   class?: string;
 }
 
-const { items: rawItems, tag, heading, body, link, class: extraClass } = Astro.props;
+const { items: rawItems, tag, heading, body, link, align = "modules", class: extraClass } = Astro.props;
 const items =
   rawItems?.filter(
     (item): item is CarouselItem => item?.image != null || Boolean(item?.video),
@@ -44,8 +50,9 @@ const items =
     "hd-carousel flex flex-col gap-4 md:gap-16 overflow-hidden",
     extraClass,
   ]}
+  data-align={align}
 >
-  <SectionHeader tag={tag} heading={heading} body={body} link={link} bleed>
+  <SectionHeader tag={tag} heading={heading} body={body} link={link} align={align} bleed>
     {
       items.length >= 2 && (
         <CarouselArrows slot="aside" name="hd-carousel" class="hidden md:flex" />
@@ -83,7 +90,19 @@ const items =
   import { Navigation } from "swiper/modules";
   import { BREAKPOINTS } from "./breakpoints.js";
 
-  function getSwiperParams(w: number) {
+  /** Même départ que `page-grid-content` : marge de 16px + colonnes de 8. */
+  function getPageParams(w: number) {
+    const col = (w - 32) / 8;
+    const offset = Math.round(16 + col * (w >= BREAKPOINTS["2xl"] ? 2 : 1));
+    return {
+      spaceBetween: w >= BREAKPOINTS.md ? 32 : 16,
+      slidesOffsetBefore: w >= BREAKPOINTS.md ? offset : 16,
+      slidesOffsetAfter: w >= BREAKPOINTS.md ? offset : 16,
+    };
+  }
+
+  function getSwiperParams(w: number, align: string | undefined) {
+    if (align === "page") return getPageParams(w);
     if (w >= BREAKPOINTS["2xl"]) {
       return {
         spaceBetween: Math.round(w / 8),
@@ -118,13 +137,16 @@ const items =
 
       const prevEl = section.querySelector<HTMLElement>(".hd-carousel-prev");
       const nextEl = section.querySelector<HTMLElement>(".hd-carousel-next");
+      const align = section.dataset.align;
+      const width = () =>
+        align === "page" ? container.clientWidth : window.innerWidth;
       let breakpoint = getBreakpoint(window.innerWidth);
 
       const swiper = new Swiper(container, {
         modules: [Navigation],
         slidesPerView: "auto",
         grabCursor: true,
-        ...getSwiperParams(window.innerWidth),
+        ...getSwiperParams(width(), align),
         navigation: prevEl && nextEl ? { prevEl, nextEl } : false,
       });
 
@@ -132,9 +154,10 @@ const items =
         "resize",
         () => {
           const next = getBreakpoint(window.innerWidth);
-          if (next === breakpoint) return;
+          // L'alignement sur la grille dépend de la largeur à chaque pixel.
+          if (next === breakpoint && align !== "page") return;
           breakpoint = next;
-          Object.assign(swiper.params, getSwiperParams(window.innerWidth));
+          Object.assign(swiper.params, getSwiperParams(width(), align));
           swiper.update();
         },
         { passive: true },

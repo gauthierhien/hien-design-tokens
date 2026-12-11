@@ -186,6 +186,10 @@ Utility-first Tailwind, one page grid shared by every site and shipped in
   heroes) keep inline variants on the same 8 columns (`2xl:col-start-3
   2xl:col-span-4` for the footer CTA, `md:grid-cols-6 2xl:grid-cols-8` for
   carousel headers).
+- Content pages (apps, support) whose sections sit on `page-grid-content`
+  pass `align="page"` to `Carousel`: the header, the first slide and the arrows
+  then start and end on the same columns as the sections above. The default
+  (`modules`) keeps the 6-column grid of the portfolio homepage modules.
 
 Major sections get generous vertical air, always the same rhythm: 24, 48,
 56, 64, 72 (Tailwind units, mobile to `2xl`), via `section-pt`, `section-pb`,

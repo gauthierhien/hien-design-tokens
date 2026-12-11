@@ -7,6 +7,10 @@
  * bleed : la section parente n'a pas de marge latérale (carrousel) ; la
  * grille se cale alors sur toute la largeur et garde 16px sur mobile.
  *
+ * align : "modules" (défaut) cale l'en-tête sur la grille à 6 colonnes des
+ * modules de la home du portfolio ; "page" le cale sur `page-grid-content`
+ * (8 colonnes, marge de 16px), comme les sections des pages de contenu.
+ *
  * link : lien souligné à la suite du paragraphe (« Learn more » par défaut),
  * vers la page détail d'un projet ou d'une app, comme sur apps.hien.design.
  * Sans link, le rendu ne change pas.
@@ -28,11 +32,13 @@ export interface Props {
   heading?: string | null;
   body?: string | null;
   bleed?: boolean;
+  align?: "modules" | "page";
   link?: SectionLink | null;
   class?: string;
 }
 
-const { tag, heading, body, bleed = false, link, class: extraClass } = Astro.props;
+const { tag, heading, body, bleed = false, align = "modules", link, class: extraClass } = Astro.props;
+const page = align === "page";
 const hasAside = Astro.slots.has("aside");
 const textProps = {
   body,
@@ -49,12 +55,19 @@ const show = tag || heading || text || hasAside;
   show && (
     <div
       class:list={[
-        "w-full flex flex-col md:grid md:grid-cols-6 2xl:grid-cols-8",
-        bleed && "px-4 md:px-0",
+        "w-full flex flex-col md:grid",
+        page ? "md:grid-cols-8" : "md:grid-cols-6 2xl:grid-cols-8",
+        page ? "px-4" : bleed && "px-4 md:px-0",
         extraClass,
       ]}
     >
-      <div class="md:col-start-2 2xl:col-start-3 md:col-span-4">
+      <div
+        class:list={[
+          page
+            ? "md:col-start-2 md:col-span-6 2xl:col-start-3 2xl:col-span-4"
+            : "md:col-start-2 2xl:col-start-3 md:col-span-4",
+        ]}
+      >
         {tag && <Tag>{tag}</Tag>}
         {heading && <h2>{heading}</h2>}
         {hasAside ? (
