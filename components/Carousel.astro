@@ -25,6 +25,8 @@ export interface CarouselItem {
   title?: string | null;
   description?: string | null;
   link?: string | null;
+  /** contain (défaut) : marge de 3rem autour. cover : l'image remplit la vignette, sans marge. */
+  fit?: "contain" | "cover" | null;
 }
 
 export interface Props {
@@ -75,6 +77,7 @@ const items =
               video={item.video}
               alt={item.title || `${heading || "Gallery"} - Image ${index + 1}`}
               padding="3rem"
+              fit={item.fit ?? "contain"}
               caption={item.title}
               href={item.link}
             />
