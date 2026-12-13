@@ -1,0 +1,59 @@
+---
+/**
+ * Image à deux recadrages : `imageSquare` sous md (cadre carré du mobile),
+ * `image` à partir de md. Un <picture> en display: contents, pour que l'<img>
+ * reste l'enfant direct du cadre (object-fit, padding).
+ */
+import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { BREAKPOINTS } from "./breakpoints.js";
+
+export interface Props {
+  image: ImageMetadata;
+  imageSquare: ImageMetadata;
+  alt: string;
+  widths?: number[];
+  sizes?: string;
+  class?: string;
+  loading?: "lazy" | "eager";
+}
+
+const {
+  image,
+  imageSquare,
+  alt,
+  widths = [480, 720, 960, 1440, 1920],
+  sizes = "100vw",
+  class: className,
+  loading = "lazy",
+} = Astro.props;
+
+const fit = (src: ImageMetadata) => {
+  const w = widths.filter((x) => x <= src.width);
+  return w.length ? w : [src.width];
+};
+const wide = await getImage({ src: image, widths: fit(image), sizes, format: "webp" });
+const square = await getImage({ src: imageSquare, widths: fit(imageSquare), sizes, format: "webp" });
+---
+
+<picture class="contents">
+  <source
+    media={`(max-width: ${BREAKPOINTS.md - 0.02}px)`}
+    srcset={square.srcSet.attribute}
+    sizes={sizes}
+    type="image/webp"
+    width={imageSquare.width}
+    height={imageSquare.height}
+  />
+  <img
+    src={wide.src}
+    srcset={wide.srcSet.attribute}
+    sizes={sizes}
+    alt={alt}
+    class={className}
+    width={image.width}
+    height={image.height}
+    loading={loading}
+    decoding="async"
+  />
+</picture>

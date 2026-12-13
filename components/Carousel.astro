@@ -20,6 +20,8 @@ import CarouselArrows from "./CarouselArrows.astro";
 
 export interface CarouselItem {
   image: ImageMetadata | null;
+  /** Recadrage carré affiché sur mobile (vignette carrée) à la place du centre de l'image. */
+  imageSquare?: ImageMetadata | null;
   /** MP4 muet en boucle à la place de l'image (qui devient son poster). */
   video?: string | null;
   title?: string | null;
@@ -74,6 +76,7 @@ const items =
           >
             <ImageWide
               image={item.image}
+              imageSquare={item.imageSquare}
               video={item.video}
               alt={item.title || `${heading || "Gallery"} - Image ${index + 1}`}
               padding="3rem"
