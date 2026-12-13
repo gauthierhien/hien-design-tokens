@@ -66,6 +66,9 @@ Autres composants (v1.4.0) :
 | `Thumbnail.astro` | Vignette d'image sur fond muted (brique de base) | `image`, `alt`, `aspect` (`square`, `video`, `wide`), `padding` (`15%`, `3rem`, `none`), `href` |
 | `Carousel.astro` | Section carrousel Swiper : SectionHeader + flèches, slides en ImageWide | `items` (`image`, `title`, `link`, `fit` : `contain` par défaut avec marge, `cover` pour remplir la vignette sans marge), `tag`, `heading`, `body`, `link`, `align` (`modules` par défaut : grille à 6 colonnes de la home ; `page` : calé sur `page-grid-content`) |
 | `LoopVideo.astro` | MP4 muet en boucle à la place d'une image (poster = l'image), chargé à l'approche du viewport, en pause hors écran, sans autoplay avec `prefers-reduced-motion` (poster + contrôles) | `src`, `poster`, `label`, `eager`, `class` |
+| `ArtImage.astro` | Image à deux recadrages : carré sous md, paysage au-dessus (`<picture>`, WebP, srcset). Utilisée par `Thumbnail` quand `imageSquare` est fourni avec `aspect="video"` | `image`, `imageSquare`, `alt`, `widths`, `sizes`, `class`, `loading` |
+
+`Thumbnail`, `ImageWide`, `MediaFigure` et `Carousel` (items) acceptent `imageSquare` : un recadrage carré affiché sur mobile (vignette carrée) à la place du centre de l'image paysage. Sans `imageSquare`, rien ne change.
 | `MeshBackground.astro` | Fond animé (shader mesh, grain), sombre ou clair, effet arc-en-ciel ou halo (`spotlight` : mêmes couleurs, révélées autour du pointeur, sans déclencheur) | `tone` (`dark`, `light`), `effect` (`rainbow`, `spotlight`), `pose` (0 à 2), `fixed`, `blackGrain` ; parent `[data-mesh-root]`, déclencheurs `[data-mesh-trigger]` (la racine peut l'être elle-même) |
 
 ### Vidéos en boucle (v1.9.0)

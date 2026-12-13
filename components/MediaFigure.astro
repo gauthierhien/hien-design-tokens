@@ -11,6 +11,8 @@ import Thumbnail from "./Thumbnail.astro";
 
 export interface Props {
   image?: ImageMetadata | null;
+  /** Recadrage carré pour le mobile (aspect "video"). */
+  imageSquare?: ImageMetadata | null;
   /** MP4 muet en boucle à la place de l'image (qui devient son poster). */
   video?: string | null;
   alt?: string | null;
@@ -31,6 +33,7 @@ export interface Props {
 
 const {
   image,
+  imageSquare,
   video,
   alt,
   aspect,
@@ -62,6 +65,7 @@ const Wrapper = href ? "a" : lightbox ? "button" : "div";
   >
     <Thumbnail
       image={image}
+      imageSquare={imageSquare}
       video={video}
       alt={label}
       aspect={aspect}

@@ -8,13 +8,18 @@
  * "none" pour une image qui remplit le cadre en cover).
  * video : MP4 muet en boucle (LoopVideo) à la place de l'image, qui devient
  * son poster ; même cadre et mêmes marges.
+ * imageSquare : recadrage carré affiché sous md quand aspect vaut "video"
+ * (sinon le mobile montre le centre de l'image paysage).
  */
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import LoopVideo from "./LoopVideo.astro";
+import ArtImage from "./ArtImage.astro";
 
 export interface Props {
   image?: ImageMetadata | null;
+  /** Recadrage carré pour le mobile (aspect "video" seulement). */
+  imageSquare?: ImageMetadata | null;
   /** Chemin public d'un MP4 (optionnel). */
   video?: string | null;
   alt: string;
@@ -27,6 +32,7 @@ export interface Props {
 
 const {
   image,
+  imageSquare,
   video,
   alt,
   aspect = "square",
@@ -58,6 +64,14 @@ const Tag = href ? "a" : "div";
   {
     video ? (
       <LoopVideo src={video} poster={image} class:list={imageClass} label={alt} />
+    ) : image && imageSquare && aspect === "video" ? (
+      <ArtImage
+        image={image}
+        imageSquare={imageSquare}
+        alt={alt}
+        class={imageClass.filter(Boolean).join(" ")}
+        sizes={sizes}
+      />
     ) : (
       image && <Image src={image} alt={alt} class:list={imageClass} sizes={sizes} />
     )

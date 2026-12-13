@@ -1,6 +1,6 @@
 {
   "name": "@hien/design-tokens",
-  "version": "1.25.0",
+  "version": "1.26.0",
   "description": "Brand design tokens and shared Astro components for the hien.design sites",
   "license": "MIT",
   "type": "module",
@@ -41,6 +41,7 @@
     "./SectionImageGrid.astro": "./components/SectionImageGrid.astro",
     "./Lightbox.astro": "./components/Lightbox.astro",
     "./LoopVideo.astro": "./components/LoopVideo.astro",
+    "./ArtImage.astro": "./components/ArtImage.astro",
     "./videos": {
       "types": "./components/videos.d.ts",
       "default": "./components/videos.js"
