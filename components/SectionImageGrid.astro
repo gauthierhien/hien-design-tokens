@@ -3,12 +3,7 @@
  * Section avec une grille d'images et un en-tête optionnel (badge, titre,
  * texte). Une seule image : image large. Plusieurs : carrés, 1 colonne sur
  * mobile, `columns` (2 par défaut) dès md, 1px d'écart. Chaque image peut
- * avoir une légende et un lien.
- * items[].size : "wide" pose l'image en paysage sur toute la largeur, "square"
- * (défaut) dans une colonne. De quoi composer un paysage puis deux carrés, ou
- * une grille 2x2.
- * align : colonne de l'en-tête, comme SectionHeader ("modules" ou "page").
- * lightbox : un clic ouvre la visionneuse.
+ * avoir une légende et un lien. lightbox : un clic ouvre la visionneuse.
  * cta : pilule « + » posée sur un dégradé en bas de la grille.
  * link : lien « Learn more » vers une page détail, à la suite du texte.
  * fit : contain (défaut, image entière avec de l'air, pour les captures
@@ -29,12 +24,6 @@ export interface GridItem {
   alt?: string | null;
   caption?: string | null;
   href?: string | null;
-  /** wide : paysage sur toute la largeur (carré sur mobile). */
-  size?: "wide" | "square" | null;
-  /** Remplace le fit de la grille pour cette image. */
-  fit?: "contain" | "cover" | null;
-  /** Recadrage carré pour le mobile d'une image wide. */
-  imageSquare?: ImageMetadata | null;
 }
 
 export interface Props {
@@ -48,7 +37,6 @@ export interface Props {
   /** contain : image entière avec de l'air autour ; cover : bord à bord. */
   fit?: "contain" | "cover";
   lightbox?: boolean;
-  align?: "modules" | "page";
   cta?: { label?: string | null; href?: string | null } | null;
   class?: string;
 }
@@ -62,7 +50,6 @@ const {
   columns = 2,
   fit = "contain",
   lightbox = false,
-  align = "modules",
   cta,
   class: extraClass,
 } = Astro.props;
@@ -74,7 +61,6 @@ const items = (raw ?? [])
   .filter((item): item is GridItem => Boolean(item?.image || item?.video));
 
 const single = items.length === 1;
-const captioned = !single && items.some((item) => item.caption || item.href);
 const name = heading || "Gallery";
 const lightboxId = `grid-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${items.length}`;
 const altOf = (item: GridItem, index: number) =>
@@ -91,18 +77,11 @@ const hasHeader = Boolean(tag || heading || body || link?.href);
     extraClass,
   ]}
 >
-  <SectionHeader
-    tag={tag}
-    heading={heading}
-    body={body}
-    link={link}
-    align={align}
-    class={align === "page" ? "max-md:px-0 md:-mx-4 md:w-auto" : undefined}
-  />
+  <SectionHeader tag={tag} heading={heading} body={body} link={link} />
 
   {
     items.length > 0 && (
-      <div class:list={["grid gap-1", captioned && "gap-y-8 md:gap-x-4 md:gap-y-12", single ? "grid-cols-1" : ["grid-cols-1", cols]]}>
+      <div class:list={["grid gap-1", single ? "grid-cols-1" : ["grid-cols-1", cols]]}>
         {items.map((item, index) => {
           const shared = {
             image: item.image,
@@ -110,18 +89,10 @@ const hasHeader = Boolean(tag || heading || body || link?.href);
             alt: altOf(item, index),
             caption: item.caption,
             href: item.href,
-            fit: item.fit ?? fit,
+            fit,
             lightbox: lightbox ? { id: lightboxId, index } : null,
           };
-          return single || item.size === "wide" ? (
-            <ImageWide
-              {...shared}
-              imageSquare={item.imageSquare}
-              class="md:col-span-full"
-            />
-          ) : (
-            <ImageSquare {...shared} />
-          );
+          return single ? <ImageWide {...shared} /> : <ImageSquare {...shared} />;
         })}
       </div>
     )
