@@ -49,6 +49,7 @@
       "default": "./components/videos.js"
     },
     "./content": "./components/content.ts",
+    "./device-screen": "./components/device-screen.ts",
     "./breakpoints": {
       "types": "./components/breakpoints.d.ts",
       "default": "./components/breakpoints.js"
