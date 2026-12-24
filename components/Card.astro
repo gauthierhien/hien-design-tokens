@@ -1,0 +1,157 @@
+---
+/**
+ * Carte bordée : média optionnel, titre, texte et lien optionnels. Sans
+ * média, le texte se pose en bas d'une carte 3:4. Avec média, il occupe le
+ * haut de la carte, bord à bord (carré dès md, la place restante sur mobile).
+ *
+ * href : toute la carte est cliquable. linkLabel est le texte visible du lien
+ * (le titre devient le lien s'il est absent).
+ * Utilisée par CardDeck.
+ */
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import LoopVideo from "./LoopVideo.astro";
+import Thumbnail from "./Thumbnail.astro";
+
+export interface CardItem {
+  title?: string | null;
+  body?: string | null;
+  image?: ImageMetadata | null;
+  /** MP4 muet en boucle à la place de l'image (qui devient son poster). */
+  video?: string | null;
+  /** Texte alternatif du média. Vide : média décoratif. */
+  alt?: string | null;
+  /** contain (défaut) : média entier avec une marge. cover : bord à bord. */
+  fit?: "contain" | "cover" | null;
+  /**
+   * clip-path du média, en % de sa propre boîte (ex. coins d'un écran
+   * d'iPhone). Demande une image, qui donne le ratio ; toujours en contain.
+   */
+  clip?: string | null;
+  href?: string | null;
+  linkLabel?: string | null;
+}
+
+export interface Props extends CardItem {
+  class?: string;
+}
+
+const {
+  title,
+  body,
+  image,
+  video,
+  alt,
+  fit,
+  clip,
+  href,
+  linkLabel,
+  class: extraClass,
+} = Astro.props;
+
+const hasMedia = Boolean(image || video);
+const sizes = "(min-width: 768px) 33vw, 320px";
+// Sous md, le média prend la hauteur laissée par le texte, sans l'agrandir.
+const frame =
+  "max-md:relative max-md:aspect-auto max-md:min-h-0 max-md:flex-1 max-md:*:absolute";
+// Le ::after du lien couvre la carte entière.
+const stretched = "after:absolute after:inset-0 after:content-['']";
+---
+
+<div
+  class:list={[
+    "hd-card relative flex aspect-[3/4] select-none flex-col overflow-hidden border border-border bg-background md:bg-transparent",
+    hasMedia && "md:aspect-auto",
+    extraClass,
+  ]}
+>
+  {
+    hasMedia &&
+      (clip && image ? (
+        <div
+          class:list={[
+            "flex aspect-square w-full items-center justify-center overflow-hidden bg-background-muted",
+            frame,
+          ]}
+        >
+          <div
+            class="h-[80%] md:h-[70%]"
+            style={`aspect-ratio: ${image.width} / ${image.height}; clip-path: ${clip}`}
+          >
+            {video ? (
+              <LoopVideo
+                src={video}
+                poster={image}
+                label={alt}
+                class="block size-full object-cover"
+              />
+            ) : (
+              <Image
+                src={image}
+                alt={alt ?? ""}
+                sizes={sizes}
+                class="block size-full object-cover"
+              />
+            )}
+          </div>
+        </div>
+      ) : (
+        <Thumbnail
+          image={image}
+          video={video}
+          alt={alt ?? ""}
+          padding={fit === "cover" ? "none" : "15%"}
+          sizes={sizes}
+          class={`${frame} max-md:*:inset-0 ${fit === "cover" ? "" : "max-md:*:p-8"}`}
+        />
+      ))
+  }
+  <div
+    class:list={[
+      "flex w-full flex-col gap-2 p-4 text-left lg:p-6 2xl:gap-4",
+      hasMedia ? "md:flex-1" : "h-full justify-end",
+    ]}
+  >
+    {
+      title && (
+        <h3 class:list={[hasMedia ? "max-md:text-h2" : "max-md:text-h1"]}>
+          {href && !linkLabel ? (
+            <a href={href} draggable="false" class={stretched}>
+              {title}
+            </a>
+          ) : (
+            title
+          )}
+        </h3>
+      )
+    }
+    {body && <p class="font-mono text-sm leading-relaxed font-light">{body}</p>}
+    {
+      href && linkLabel && (
+        <a
+          href={href}
+          draggable="false"
+          class:list={[
+            "hd-card-link mt-auto self-start font-mono text-sm leading-relaxed font-light underline decoration-1 underline-offset-[0.2em] transition-opacity duration-200",
+            stretched,
+          ]}
+        >
+          {linkLabel}
+        </a>
+      )
+    }
+  </div>
+</div>
+
+<style>
+  /* Swiper impose display: block à ses slides, hors des layers Tailwind. */
+  .hd-card {
+    display: flex;
+  }
+
+  @media (hover: hover) {
+    .hd-card:hover .hd-card-link {
+      opacity: 0.6;
+    }
+  }
+</style>

@@ -21,6 +21,7 @@ export const nav: { title: string; items: NavItem[] }[] = [
       { href: "/images", label: "Images", description: "Wide image, square image, caption, link, lightbox." },
       { href: "/sections", label: "Sections", description: "Header, statement, wide image, image grid." },
       { href: "/carousel", label: "Carousel", description: "Slides that bleed past the grid." },
+      { href: "/cards", label: "Cards", description: "Three tilted cards, a deck to swipe on phones." },
     ],
   },
 ];
