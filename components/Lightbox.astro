@@ -146,7 +146,8 @@ const { id, images } = Astro.props;
     padding: 2rem;
   }
 
-  .lightbox-swiper .swiper-slide img {
+  /* :global : un site peut remplir une slide en JS (images confidentielles). */
+  .lightbox-swiper .swiper-slide :global(:is(img, canvas)) {
     width: auto !important;
     height: auto !important;
     max-width: 80%;
@@ -160,6 +161,22 @@ const { id, images } = Astro.props;
     width: 80%;
     height: 80%;
     object-fit: contain;
+  }
+
+  /* Téléphone, portrait et paysage : ouvrir une image doit l'agrandir. Elle
+     prend toute la place disponible, sinon elle est plus petite que dans la
+     page. */
+  @media (max-width: 767px), (max-height: 500px) {
+    .lightbox-swiper .swiper-slide {
+      padding: 1rem 0;
+    }
+
+    .lightbox-swiper .swiper-slide :global(:is(img, canvas, video)) {
+      width: 100% !important;
+      height: 100% !important;
+      max-width: 100%;
+      max-height: 100%;
+    }
   }
 
   [data-lightbox-prev]:disabled,
