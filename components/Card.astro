@@ -75,7 +75,11 @@ const stretched = "after:absolute after:inset-0 after:content-['']";
           ]}
         >
           <div
-            class="h-[80%] md:h-[70%]"
+            class={
+              image.width > image.height
+                ? "w-[90%] md:w-[85%]"
+                : "h-[80%] md:h-[70%]"
+            }
             style={`aspect-ratio: ${image.width} / ${image.height}; clip-path: ${clip}`}
           >
             {video ? (
