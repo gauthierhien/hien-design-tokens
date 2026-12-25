@@ -164,11 +164,11 @@ const { id, images } = Astro.props;
   }
 
   /* Téléphone, portrait et paysage : ouvrir une image doit l'agrandir. Elle
-     prend toute la place disponible, sinon elle est plus petite que dans la
-     page. */
+     prend toute la place, moins la marge de la page (1rem), sinon elle est
+     plus petite que dans la page. */
   @media (max-width: 767px), (max-height: 500px) {
     .lightbox-swiper .swiper-slide {
-      padding: 1rem 0;
+      padding: 1rem;
     }
 
     .lightbox-swiper .swiper-slide :global(:is(img, canvas, video)) {
