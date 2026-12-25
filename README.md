@@ -48,7 +48,7 @@ const footer = await getEntry("footer-data", "index");
 - `currentSite` (`home`, `playground`, `apps`, `cv`) : le logo pointe en relatif vers le site courant ; la navigation entre sites du footer liste les trois autres sites, en absolu, jamais le site courant (depuis v1.20.0) (`@hien/design-tokens/sites`).
 - Header : `tagline`, `logo` (image du CMS) ou `logoSrc` (défaut `/gauthier-hien-logo.svg`), `logoAlt`, `logoHref`.
 - Footer : `availabilityLabel`, `isAvailable` (décoché : ligne masquée), `heading` (un « ? » coupe le titre, la suite passe en blanc translucide et vitré), `ctaLabel`, `ctaEmail` ou `ctaHref`, `navLinks`, `credit`. Options de structure : `showSiteNav` (navigation Portfolio, Playground, Indie Apps, CV ; les `navLinks` du CMS, LinkedIn et Mail par défaut, forment un second groupe en dessous, sans doublon vers l'accueil d'un site), `homeLink` (lien Home en tête des liens du CMS), `externalInNewTab`, `showTime` (heure de Paris), `meshFixed` (fond fixé au viewport). Slot `background` : remplace le mesh par un autre calque, sur le même fond noir. Les liens sont les mêmes sur toutes les pages d'un site (aucun lien masqué selon la page courante).
-- Peer dependencies côté site : `astro`, `@keystatic/core`, `@lucide/astro`, `@paper-design/shaders`, `swiper` (pour le Carousel).
+- Peer dependencies côté site : `astro`, `@keystatic/core`, `@lucide/astro`, `@paper-design/shaders`, `swiper` (pour le Carousel et le CardDeck).
 
 Autres composants (v1.4.0) :
 
@@ -65,6 +65,9 @@ Autres composants (v1.4.0) :
 | `Lightbox.astro` | Visionneuse plein écran | `id`, `images` |
 | `Thumbnail.astro` | Vignette d'image sur fond muted (brique de base) | `image`, `alt`, `aspect` (`square`, `video`, `wide`), `padding` (`15%`, `3rem`, `none`), `href` |
 | `Carousel.astro` | Section carrousel Swiper : SectionHeader + flèches, slides en ImageWide | `items` (`image`, `title`, `link`, `fit` : `contain` par défaut avec marge, `cover` pour remplir la vignette sans marge), `tag`, `heading`, `body`, `link`, `align` (`modules` par défaut : grille à 6 colonnes de la home ; `page` : calé sur `page-grid-content`) |
+| `CardDeck.astro` (v1.27.0) | Section de cartes : paquet à faire glisser sous md (Swiper, effet cards), grille dès md (trois cartes inclinées, ou grille droite au-delà) | `items` (props de `Card`), `tag`, `heading`, `body`, `link`, `align` (`page` par défaut, comme sur cv ; `modules` : en-tête calé sur la home du portfolio), `class` |
+| `Card.astro` (v1.27.0) | Carte bordée, 3:4 sans média ; avec média, il occupe le haut de la carte. Toute la carte est cliquable avec `href` | `title`, `body`, `image`, `video`, `alt`, `fit` (`contain`, `cover`), `clip` (clip-path du média, ex. coins d'un écran), `href`, `linkLabel` |
+| `device-screen` (v1.27.0) | Coins réels des écrans Apple (corner smoothing de 60) pour une capture ou une vidéo d'écran | `screenClipPath(device)` (valeur de `clip-path`), `screenOutline(device)` (points en %), `Device` : `iphone`, `ipad`, `duo`, `mac-window`, `mac-wide` |
 | `LoopVideo.astro` | MP4 muet en boucle à la place d'une image (poster = l'image), chargé à l'approche du viewport, en pause hors écran, sans autoplay avec `prefers-reduced-motion` (poster + contrôles) | `src`, `poster`, `label`, `eager`, `class` |
 | `ArtImage.astro` | Image à deux recadrages : carré sous md, paysage au-dessus (`<picture>`, WebP, srcset). Utilisée par `Thumbnail` quand `imageSquare` est fourni avec `aspect="video"` | `image`, `imageSquare`, `alt`, `widths`, `sizes`, `class`, `loading` |
 

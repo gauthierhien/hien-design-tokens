@@ -1,0 +1,48 @@
+---
+import Docs from "../layouts/Docs.astro";
+import Demo from "../components/Demo.astro";
+import CardDeck from "@hien/design-tokens/CardDeck.astro";
+import app1 from "../assets/app-1.png";
+import app2 from "../assets/app-2.png";
+import hero from "../assets/hero.jpg";
+---
+
+<Docs
+  title="Cards"
+  lead="A few cards that only make sense together. From md, three cards side by side, slightly tilted. Below, a deck to swipe, one card at a time."
+>
+  <Demo
+    label="CardDeck · text only"
+    bleed
+    code={`<CardDeck heading="What I bring"
+  items={[{ title: "Frame & decide", body: "…" }, …]} />`}
+  >
+    <CardDeck
+      heading="What I bring"
+      items={[
+        { title: "Frame & decide", body: "I turn a fuzzy business problem into a clear product decision." },
+        { title: "Design", body: "Interfaces that are right and stay consistent at scale." },
+        { title: "Make it real, fast", body: "Working prototypes in code first." },
+      ]}
+    />
+  </Demo>
+  <Demo
+    label="CardDeck · with media and links"
+    bleed
+    code={`<CardDeck align="modules" tag="Indie apps" heading="…" body="…" link={{ href: "…", label: "All apps" }}
+  items={[{ image, video, fit: "cover", title: "For work", body: "…", href: "/picky", linkLabel: "Picky, on Mac" }, …]} />`}
+  >
+    <CardDeck
+      align="modules"
+      tag="Indie apps"
+      heading="In my spare time, I have fun building my own ideas"
+      body="The whole card is clickable."
+      link={{ href: "#", label: "All apps" }}
+      items={[
+        { image: app1, title: "For pleasure", body: "Image in contain, with air around it.", href: "#", linkLabel: "See the app" },
+        { image: hero, fit: "cover", title: "For work", body: "Image in cover, edge to edge.", href: "#", linkLabel: "See the app" },
+        { image: app2, title: "For switching off", body: "Without a link label, the title is the link.", href: "#" },
+      ]}
+    />
+  </Demo>
+</Docs>

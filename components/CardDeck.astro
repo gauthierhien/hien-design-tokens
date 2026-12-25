@@ -1,0 +1,178 @@
+---
+/**
+ * Section de cartes (Card). Sous md : un paquet que l'on fait glisser (Swiper,
+ * effet cards), compact. Dès md : une grille, trois cartes inclinées
+ * (−3° / 0° / +3°), ou une grille droite au-delà de trois.
+ *
+ * align : "page" (défaut) cale l'en-tête sur la largeur des cartes puis sur
+ * `page-grid-content` en 2xl (cv) ; "modules" le cale sur la grille à
+ * 6 colonnes de la home du portfolio, comme les autres sections.
+ * Dépendance côté site : swiper (>= 11).
+ */
+import "swiper/css";
+import "swiper/css/effect-cards";
+import Card, { type CardItem } from "./Card.astro";
+import SectionHeader, { type SectionLink } from "./SectionHeader.astro";
+import SectionText from "./SectionText.astro";
+import Tag from "./Tag.astro";
+
+export interface Props {
+  items: (CardItem | null)[];
+  tag?: string | null;
+  heading?: string | null;
+  body?: string | null;
+  /** Lien à la suite du texte. */
+  link?: SectionLink | null;
+  align?: "page" | "modules";
+  class?: string;
+}
+
+const {
+  items: raw,
+  tag,
+  heading,
+  body,
+  link,
+  align = "page",
+  class: extraClass,
+} = Astro.props;
+
+const items = (raw ?? []).filter((item): item is CardItem =>
+  Boolean(item && (item.title || item.body || item.image || item.video)),
+);
+const modules = align === "modules";
+---
+
+{
+  items.length > 0 && (
+    <section
+      class:list={["hd-card-deck w-full max-md:overflow-x-clip", extraClass]}
+    >
+      {modules && (
+        <SectionHeader tag={tag} heading={heading} body={body} link={link} class="px-4" />
+      )}
+      <div class="page-grid px-4">
+        {!modules && (tag || heading || body || link?.href) && (
+          <div class="md:col-span-8 md:col-start-1 xl:col-span-6 xl:col-start-2 2xl:col-span-4 2xl:col-start-3">
+            {tag && <Tag>{tag}</Tag>}
+            {heading && <h2>{heading}</h2>}
+            {(body || link?.href) && (
+              <SectionText
+                body={body}
+                href={link?.href}
+                label={link?.label}
+                ariaLabel={link?.ariaLabel}
+                target={link?.target}
+              />
+            )}
+          </div>
+        )}
+        <div
+          class:list={[
+            "hd-card-deck-swiper swiper mx-auto w-full max-w-xs overflow-visible md:col-span-8 md:col-start-1 md:mx-0 md:max-w-none xl:col-span-6 xl:col-start-2",
+            modules ? "mt-4 md:mt-10" : "mt-4 md:mt-6",
+            items.length > 3 ? "is-many" : "is-trio",
+          ]}
+        >
+          <div class="swiper-wrapper py-5 md:py-6">
+            {items.map((item) => (
+              <Card {...item} class="swiper-slide" />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<script>
+  import Swiper from "swiper";
+  import { EffectCards } from "swiper/modules";
+  import { mediaUp } from "./breakpoints.js";
+
+  const desktop = window.matchMedia(mediaUp("md"));
+
+  // Dès md, la grille CSS prend le relais : Swiper est démonté.
+  function mount(container: HTMLElement) {
+    const existing = (container as HTMLElement & { swiper?: Swiper }).swiper;
+    existing?.destroy(true, true);
+    if (desktop.matches) return;
+
+    const swiper = new Swiper(container, {
+      modules: [EffectCards],
+      grabCursor: true,
+      effect: "cards",
+      cardsEffect: {
+        perSlideOffset: 8,
+        perSlideRotate: 2,
+        slideShadows: false,
+      },
+    });
+
+    // Au clavier, la carte dont le lien prend le focus passe devant.
+    swiper.slides.forEach((slide, index) => {
+      slide.addEventListener("focusin", () => {
+        if (!swiper.destroyed) swiper.slideTo(index);
+      });
+    });
+  }
+
+  function mountAll() {
+    document
+      .querySelectorAll<HTMLElement>(".hd-card-deck-swiper")
+      .forEach(mount);
+  }
+
+  mountAll();
+  desktop.addEventListener("change", mountAll);
+  document.addEventListener("astro:page-load", mountAll);
+</script>
+
+<style>
+  .hd-card-deck-swiper :global(.swiper-slide) {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+
+  @media (min-width: 768px) {
+    .hd-card-deck-swiper.swiper {
+      height: auto;
+      overflow: visible;
+    }
+
+    .hd-card-deck-swiper .swiper-wrapper {
+      display: grid !important;
+      width: auto !important;
+      height: auto !important;
+      transform: none !important;
+      gap: 2rem;
+    }
+
+    .is-trio .swiper-wrapper {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .is-many .swiper-wrapper {
+      grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    }
+
+    .hd-card-deck-swiper :global(.swiper-slide) {
+      width: auto !important;
+      height: auto !important;
+      margin: 0 !important;
+      transition: transform 300ms ease;
+    }
+
+    .is-trio :global(.swiper-slide:nth-child(3n + 1)) {
+      transform: rotate(-3deg);
+    }
+
+    .is-trio :global(.swiper-slide:nth-child(3n + 2)) {
+      transform: rotate(0deg);
+    }
+
+    .is-trio :global(.swiper-slide:nth-child(3n + 3)) {
+      transform: rotate(3deg);
+    }
+  }
+</style>

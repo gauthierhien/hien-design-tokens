@@ -1,6 +1,6 @@
 {
   "name": "@hien/design-tokens",
-  "version": "1.26.0",
+  "version": "1.27.0",
   "description": "Brand design tokens and shared Astro components for the hien.design sites",
   "license": "MIT",
   "type": "module",
@@ -31,6 +31,8 @@
     "./Tag.astro": "./components/Tag.astro",
     "./Thumbnail.astro": "./components/Thumbnail.astro",
     "./Carousel.astro": "./components/Carousel.astro",
+    "./Card.astro": "./components/Card.astro",
+    "./CardDeck.astro": "./components/CardDeck.astro",
     "./MeshBackground.astro": "./components/MeshBackground.astro",
     "./mesh": "./components/mesh.ts",
     "./ImageWide.astro": "./components/ImageWide.astro",
@@ -47,6 +49,7 @@
       "default": "./components/videos.js"
     },
     "./content": "./components/content.ts",
+    "./device-screen": "./components/device-screen.ts",
     "./breakpoints": {
       "types": "./components/breakpoints.d.ts",
       "default": "./components/breakpoints.js"
