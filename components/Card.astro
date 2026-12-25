@@ -2,7 +2,8 @@
 /**
  * Carte bordée : média optionnel, titre, texte et lien optionnels. Sans
  * média, le texte se pose en bas d'une carte 3:4. Avec média, il occupe le
- * haut de la carte, bord à bord (carré dès md, la place restante sur mobile).
+ * haut de la carte (carré dès md, la place restante sur mobile) et toute la
+ * carte prend le fond des captures : une seule couleur, sans bande.
  *
  * href : toute la carte est cliquable. linkLabel est le texte visible du lien
  * (le titre devient le lien s'il est absent).
@@ -60,8 +61,10 @@ const stretched = "after:absolute after:inset-0 after:content-['']";
 
 <div
   class:list={[
-    "hd-card relative flex aspect-[3/4] select-none flex-col overflow-hidden border border-border bg-background md:bg-transparent",
-    hasMedia && "md:aspect-auto",
+    "hd-card relative flex aspect-[3/4] select-none flex-col overflow-hidden border border-border",
+    hasMedia
+      ? "bg-background-muted md:aspect-auto"
+      : "bg-background md:bg-transparent",
     extraClass,
   ]}
 >
@@ -70,7 +73,7 @@ const stretched = "after:absolute after:inset-0 after:content-['']";
       (clip && image ? (
         <div
           class:list={[
-            "flex aspect-square w-full items-center justify-center overflow-hidden bg-background-muted",
+            "flex aspect-square w-full items-center justify-center overflow-hidden",
             frame,
           ]}
         >
