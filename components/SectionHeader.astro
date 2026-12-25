@@ -11,21 +11,10 @@
  * modules de la home du portfolio ; "page" le cale sur `page-grid-content`
  * (8 colonnes, marge de 16px), comme les sections des pages de contenu.
  *
- * link : lien souligné à la suite du paragraphe (« Learn more » par défaut),
- * vers la page détail d'un projet ou d'une app, comme sur apps.hien.design.
- * Sans link, le rendu ne change pas.
+ * Le bouton vers la page détail se place sous la section : voir SectionAction.
  */
 import Tag from "./Tag.astro";
 import SectionText from "./SectionText.astro";
-
-export interface SectionLink {
-  href?: string | null;
-  /** Défaut : « Learn more ». */
-  label?: string | null;
-  /** Texte lu par les lecteurs d'écran, ex. « Learn more about Chanel ». */
-  ariaLabel?: string | null;
-  target?: string | null;
-}
 
 export interface Props {
   tag?: string | null;
@@ -33,22 +22,13 @@ export interface Props {
   body?: string | null;
   bleed?: boolean;
   align?: "modules" | "page";
-  link?: SectionLink | null;
   class?: string;
 }
 
-const { tag, heading, body, bleed = false, align = "modules", link, class: extraClass } = Astro.props;
+const { tag, heading, body, bleed = false, align = "modules", class: extraClass } = Astro.props;
 const page = align === "page";
 const hasAside = Astro.slots.has("aside");
-const textProps = {
-  body,
-  href: link?.href || null,
-  label: link?.label || "Learn more",
-  ariaLabel: link?.ariaLabel,
-  target: link?.target,
-};
-const text = body || textProps.href;
-const show = tag || heading || text || hasAside;
+const show = tag || heading || body || hasAside;
 ---
 
 {
@@ -72,11 +52,11 @@ const show = tag || heading || text || hasAside;
         {heading && <h2>{heading}</h2>}
         {hasAside ? (
           <div class="flex items-end justify-between gap-4">
-            {text ? <SectionText {...textProps} /> : <span />}
+            {body ? <SectionText body={body} /> : <span />}
             <slot name="aside" />
           </div>
         ) : (
-          text && <SectionText {...textProps} />
+          body && <SectionText body={body} />
         )}
       </div>
     </div>

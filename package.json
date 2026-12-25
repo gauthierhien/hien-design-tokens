@@ -1,6 +1,6 @@
 {
   "name": "@hien/design-tokens",
-  "version": "1.27.0",
+  "version": "1.28.0",
   "description": "Brand design tokens and shared Astro components for the hien.design sites",
   "license": "MIT",
   "type": "module",
@@ -62,6 +62,7 @@
     "./NotFound.astro": "./components/NotFound.astro",
     "./PageShell.astro": "./components/PageShell.astro",
     "./CarouselArrows.astro": "./components/CarouselArrows.astro",
+    "./SectionAction.astro": "./components/SectionAction.astro",
     "./SectionText.astro": "./components/SectionText.astro"
   },
   "repository": {

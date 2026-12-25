@@ -29,14 +29,14 @@ import app2 from "../assets/app-2.png";
     />
   </Demo>
   <Demo
-    label="Carousel · with a link to the detail page"
+    label="Carousel · with a button to the detail page"
     bleed
     code={`<Carousel tag="…" heading="…" body="…" link={{ href: "/app/countdowns" }} items={[…]} />`}
   >
     <Carousel
       tag="Side-projects"
       heading="Countdowns"
-      body="The link follows the text; the arrows stay on the right."
+      body="The button sits under the slides, on the header column."
       link={{ href: "#" }}
       items={[{ image: app1, title: "Countdowns" }, { image: app2 }, { image: app1 }]}
     />

@@ -58,7 +58,8 @@ Autres composants (v1.4.0) :
 | `Tag.astro` | Badge mono en capitales | slot, `class` (défaut `mb-4`) |
 | `ImageWide.astro` | Image large (carrée sur mobile, 16:9 dès md), légende et lien optionnels, ou Lightbox | `image`, `alt`, `caption`, `href`, `target`, `fit` (`contain`, `cover`), `padding`, `responsive`, `lightbox` |
 | `ImageSquare.astro` | Image carrée, légende et lien optionnels, ou Lightbox | mêmes props qu'ImageWide |
-| `SectionHeader.astro` | En-tête de section : badge, titre, texte (tous optionnels), lien « Learn more » vers une page détail, slot `aside` | `tag`, `heading`, `body`, `link` (`href`, `label`, `ariaLabel`, `target`), `bleed`, `align` (`modules` ou `page`) |
+| `SectionHeader.astro` | En-tête de section : badge, titre, texte (tous optionnels), slot `aside` | `tag`, `heading`, `body`, `bleed`, `align` (`modules` ou `page`) |
+| `SectionAction.astro` | Grand bouton « Discover » sous une section, vers une page détail (v1.28.0, remplace le lien « Learn more » à la suite du texte). Rendu par les sections qui reçoivent `link` | `link` (`href`, `label`, `ariaLabel`, `target`), `heading`, `bleed`, `align` (`modules` ou `page`) |
 | `SectionStatement.astro` | Section grand texte (taille h2) sur `page-grid-content` : manifeste, accroche sous un hero, ou témoignage centré avec légende | `heading`, `body` (optionnels), `caption`, `align` (`left`, `center` dès md), `quote` (figure + blockquote), `class` |
 | `SectionImageWide.astro` | Section image large + en-tête dessus ou dessous (Module A) | `image`, `fit`, `caption`, `href`, `tag`, `heading`, `body`, `link`, `headerPosition` |
 | `SectionImageGrid.astro` | Section grille d'images (1 image : large ; sinon carrés), visionneuse, pilule « + » (Modules B et D, médias du playground) | `items` (images ou `{ image, caption, href }`), `columns`, `fit` (`contain` par défaut, `cover` bord à bord pour les photos), `lightbox`, `cta`, `tag`, `heading`, `body`, `link` |
@@ -130,7 +131,7 @@ const footerData = defineCollection({ loader: glob({ pattern: "index.yaml", base
 - `@hien/design-tokens/breakpoints` : `BREAKPOINTS`, `mediaUp("md")` pour les scripts.
 - `PageShell.astro` : slots `header`, défaut, `footer`, `background`. Ids `#content-wrapper`, `#footer-track`, `#footer-container` ; `--footer-track-overlap` réglable.
 - `NotFound.astro` : `title`, `body`, `ctaLabel`, `ctaHref`.
-- `CarouselArrows.astro` (`name` → classes `name-prev` / `name-next`) et `SectionText.astro` (paragraphe + « Learn more ») pour les carrousels propres à un site.
+- `CarouselArrows.astro` (`name` → classes `name-prev` / `name-next`) et `SectionText.astro` (paragraphe) pour les carrousels propres à un site.
 
 Le Footer utilise `MeshBackground` et `Button` ; `meshFixed` fixe son fond au viewport (apps.hien.design).
 - `theme.css` déclare `@source "./components"` : Tailwind génère les classes des composants sans config.

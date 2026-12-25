@@ -2,6 +2,7 @@
 import Docs from "../layouts/Docs.astro";
 import Demo from "../components/Demo.astro";
 import SectionHeader from "@hien/design-tokens/SectionHeader.astro";
+import SectionAction from "@hien/design-tokens/SectionAction.astro";
 import SectionImageWide from "@hien/design-tokens/SectionImageWide.astro";
 import SectionStatement from "@hien/design-tokens/SectionStatement.astro";
 import SectionImageGrid from "@hien/design-tokens/SectionImageGrid.astro";
@@ -19,10 +20,9 @@ import hero from "../assets/hero.jpg";
       <SectionHeader tag="Currently" heading="I help Sonepar build an AI-native product experience" body="Every part is optional." />
     </div>
   </Demo>
-  <Demo label="SectionHeader · link to the detail page" bleed code={`<SectionHeader tag="Previously" heading="…" body="…"
-  link={{ href: "/chanel", ariaLabel: "Learn more about Chanel" }} />`}>
+  <Demo label="SectionAction · button under a section" bleed code={`<SectionAction link={{ href: "/chanel" }} heading="…" />`}>
     <div class="px-4">
-      <SectionHeader tag="Previously" heading="I crafted interfaces at Chanel" body={'The link follows the text, underlined, "Learn more" by default (use label to change it).'} link={{ href: "#", ariaLabel: "Learn more about Chanel" }} />
+      <SectionAction link={{ href: "#" }} heading="I crafted interfaces at Chanel" />
     </div>
   </Demo>
   <Demo label="SectionStatement · heading and text (manifesto)" bleed code={`<SectionStatement heading="…" body="…" />`}>
@@ -40,7 +40,7 @@ import hero from "../assets/hero.jpg";
   <Demo label="SectionImageWide · header above, whole image (contain), caption" bleed code={`<SectionImageWide image={img} fit="contain" heading="Picky" headerPosition="before" caption="…" />`}>
     <SectionImageWide image={app2} fit="contain" heading="Picky" headerPosition="before" caption="Color picker for Mac" />
   </Demo>
-  <Demo label="SectionImageWide · with a link to the detail page" bleed code={`<SectionImageWide image={img} tag="Currently" heading="…" link={{ href: "/sonepar" }} />`}>
+  <Demo label="SectionImageWide · with a button to the detail page" bleed code={`<SectionImageWide image={img} tag="Currently" heading="…" link={{ href: "/sonepar" }} />`}>
     <SectionImageWide image={hero} tag="Currently" heading="I help Sonepar build an AI-native product experience" link={{ href: "#" }} />
   </Demo>
   <Demo label="SectionImageWide · no heading" bleed code={`<SectionImageWide image={img} />`}>
@@ -52,9 +52,9 @@ import hero from "../assets/hero.jpg";
   <Demo label="SectionImageGrid · photos edge to edge (fit cover)" bleed code={`<SectionImageGrid heading="…" items={[photo1, photo2]} fit="cover" lightbox />`}>
     <SectionImageGrid heading="Photos, no padding" body="fit=&quot;cover&quot; fills each square. Keep contain (default) for app screenshots." items={[hero, hero]} fit="cover" lightbox />
   </Demo>
-  <Demo label="SectionImageGrid · with a link to the detail page (Module B)" bleed code={`<SectionImageGrid tag="…" heading="…" body="…" items={[img1, img2]} lightbox
+  <Demo label="SectionImageGrid · with a button to the detail page (Module B)" bleed code={`<SectionImageGrid tag="…" heading="…" body="…" items={[img1, img2]} lightbox
   link={{ href: "/chanel", label: "See the project" }} />`}>
-    <SectionImageGrid tag="Previously" heading="I crafted interfaces at Chanel" body="Change the link text with label." items={[app2, app1]} lightbox link={{ href: "#", label: "See the project" }} />
+    <SectionImageGrid tag="Previously" heading="I crafted interfaces at Chanel" body="Change the button text with label." items={[app2, app1]} lightbox link={{ href: "#", label: "See the project" }} />
   </Demo>
   <Demo label="SectionImageGrid · a single image, no heading" bleed code={`<SectionImageGrid items={[img]} />`}>
     <SectionImageGrid items={[app1]} />
