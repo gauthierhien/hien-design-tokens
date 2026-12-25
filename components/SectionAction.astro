@@ -1,0 +1,61 @@
+---
+/**
+ * Bouton « Discover » sous une section, vers la page détail d'un projet ou
+ * d'une app : la grande pilule Button, sur la même colonne que le
+ * SectionHeader. Rendu par toutes les sections qui reçoivent `link` ; exporté
+ * pour les sections propres à un site. Sans href, rien ne s'affiche.
+ *
+ * align, bleed : comme SectionHeader.
+ */
+import Button from "./Button.astro";
+
+export interface SectionLink {
+  href?: string | null;
+  /** Défaut : « Discover ». */
+  label?: string | null;
+  /** Texte lu par les lecteurs d'écran. Défaut : « Discover: <heading> ». */
+  ariaLabel?: string | null;
+  target?: string | null;
+}
+
+export interface Props {
+  link?: SectionLink | null;
+  /** Titre de la section, pour distinguer les boutons au lecteur d'écran. */
+  heading?: string | null;
+  bleed?: boolean;
+  align?: "modules" | "page";
+  class?: string;
+}
+
+const { link, heading, bleed = false, align = "modules", class: extraClass } = Astro.props;
+const page = align === "page";
+const label = link?.label || "Discover";
+---
+
+{
+  link?.href && (
+    <div
+      class:list={[
+        "w-full md:grid",
+        page ? "md:grid-cols-8 px-4" : "md:grid-cols-6 2xl:grid-cols-8",
+        !page && bleed && "px-4 md:px-0",
+        extraClass,
+      ]}
+    >
+      <div
+        class:list={[
+          page
+            ? "md:col-start-2 md:col-span-6 2xl:col-start-3 2xl:col-span-4"
+            : "md:col-start-2 2xl:col-start-3 md:col-span-4",
+        ]}
+      >
+        <Button
+          href={link.href}
+          label={label}
+          target={link.target || undefined}
+          aria-label={link.ariaLabel || (heading ? `${label}: ${heading}` : undefined)}
+        />
+      </div>
+    </div>
+  )
+}

@@ -12,7 +12,8 @@
 import "swiper/css";
 import "swiper/css/effect-cards";
 import Card, { type CardItem } from "./Card.astro";
-import SectionHeader, { type SectionLink } from "./SectionHeader.astro";
+import SectionHeader from "./SectionHeader.astro";
+import SectionAction, { type SectionLink } from "./SectionAction.astro";
 import SectionText from "./SectionText.astro";
 import Tag from "./Tag.astro";
 
@@ -21,7 +22,7 @@ export interface Props {
   tag?: string | null;
   heading?: string | null;
   body?: string | null;
-  /** Lien à la suite du texte. */
+  /** Bouton sous les cartes. */
   link?: SectionLink | null;
   align?: "page" | "modules";
   class?: string;
@@ -49,22 +50,14 @@ const modules = align === "modules";
       class:list={["hd-card-deck w-full max-md:overflow-x-clip", extraClass]}
     >
       {modules && (
-        <SectionHeader tag={tag} heading={heading} body={body} link={link} class="px-4" />
+        <SectionHeader tag={tag} heading={heading} body={body} class="px-4" />
       )}
       <div class="page-grid px-4">
-        {!modules && (tag || heading || body || link?.href) && (
+        {!modules && (tag || heading || body) && (
           <div class="md:col-span-8 md:col-start-1 xl:col-span-6 xl:col-start-2 2xl:col-span-4 2xl:col-start-3">
             {tag && <Tag>{tag}</Tag>}
             {heading && <h2>{heading}</h2>}
-            {(body || link?.href) && (
-              <SectionText
-                body={body}
-                href={link?.href}
-                label={link?.label}
-                ariaLabel={link?.ariaLabel}
-                target={link?.target}
-              />
-            )}
+            {body && <SectionText body={body} />}
           </div>
         )}
         <div
@@ -81,6 +74,12 @@ const modules = align === "modules";
           </div>
         </div>
       </div>
+      <SectionAction
+        link={link}
+        heading={heading}
+        align={align}
+        class:list={["mt-8 md:mt-12", modules && "px-4"]}
+      />
     </section>
   )
 }

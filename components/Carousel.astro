@@ -14,7 +14,8 @@
  */
 import type { ImageMetadata } from "astro";
 import "swiper/css";
-import SectionHeader, { type SectionLink } from "./SectionHeader.astro";
+import SectionHeader from "./SectionHeader.astro";
+import SectionAction, { type SectionLink } from "./SectionAction.astro";
 import ImageWide from "./ImageWide.astro";
 import CarouselArrows from "./CarouselArrows.astro";
 
@@ -36,7 +37,7 @@ export interface Props {
   tag?: string | null;
   heading?: string | null;
   body?: string | null;
-  /** Lien « Learn more » après le texte (page détail). */
+  /** Bouton « Discover » sous la section (page détail). */
   link?: SectionLink | null;
   align?: "modules" | "page";
   class?: string;
@@ -56,7 +57,7 @@ const items =
   ]}
   data-align={align}
 >
-  <SectionHeader tag={tag} heading={heading} body={body} link={link} align={align} bleed>
+  <SectionHeader tag={tag} heading={heading} body={body} align={align} bleed>
     {
       items.length >= 2 && (
         <CarouselArrows slot="aside" name="hd-carousel" class="hidden md:flex" />
@@ -89,6 +90,14 @@ const items =
       }
     </div>
   </div>
+
+  <SectionAction
+    link={link}
+    heading={heading}
+    align={align}
+    bleed
+    class="mt-4 md:mt-0"
+  />
 </section>
 
 <script>

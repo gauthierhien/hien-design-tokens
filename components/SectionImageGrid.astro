@@ -5,7 +5,7 @@
  * mobile, `columns` (2 par défaut) dès md, 1px d'écart. Chaque image peut
  * avoir une légende et un lien. lightbox : un clic ouvre la visionneuse.
  * cta : pilule « + » posée sur un dégradé en bas de la grille.
- * link : lien « Learn more » vers une page détail, à la suite du texte.
+ * link : bouton « Discover » vers une page détail, sous la section.
  * fit : contain (défaut, image entière avec de l'air, pour les captures
  * d'écran) ou cover (bord à bord, pour les photos).
  * Modules B et D du portfolio, médias des pages projet du playground.
@@ -13,7 +13,8 @@
 import type { ImageMetadata } from "astro";
 import ImageWide from "./ImageWide.astro";
 import ImageSquare from "./ImageSquare.astro";
-import SectionHeader, { type SectionLink } from "./SectionHeader.astro";
+import SectionHeader from "./SectionHeader.astro";
+import SectionAction, { type SectionLink } from "./SectionAction.astro";
 import Lightbox from "./Lightbox.astro";
 import Button from "./Button.astro";
 
@@ -31,7 +32,7 @@ export interface Props {
   tag?: string | null;
   heading?: string | null;
   body?: string | null;
-  /** Lien « Learn more » après le texte (page détail). */
+  /** Bouton « Discover » sous la section (page détail). */
   link?: SectionLink | null;
   columns?: 2 | 3 | 4;
   /** contain : image entière avec de l'air autour ; cover : bord à bord. */
@@ -66,51 +67,55 @@ const lightboxId = `grid-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${ite
 const altOf = (item: GridItem, index: number) =>
   item.alt || item.caption || `${name} - Image ${index + 1}`;
 const cols = { 2: "md:grid-cols-2", 3: "md:grid-cols-3", 4: "md:grid-cols-2 xl:grid-cols-4" }[columns];
-const hasHeader = Boolean(tag || heading || body || link?.href);
+const hasHeader = Boolean(tag || heading || body);
 ---
 
 <section
   class:list={[
-    "relative flex flex-col px-4",
-    hasHeader && "gap-8 md:gap-16",
+    "flex flex-col px-4",
+    (hasHeader || link?.href) && "gap-8 md:gap-16",
     cta && "pt-1",
     extraClass,
   ]}
 >
-  <SectionHeader tag={tag} heading={heading} body={body} link={link} />
+  <SectionHeader tag={tag} heading={heading} body={body} />
 
-  {
-    items.length > 0 && (
-      <div class:list={["grid gap-1", single ? "grid-cols-1" : ["grid-cols-1", cols]]}>
-        {items.map((item, index) => {
-          const shared = {
-            image: item.image,
-            video: item.video,
-            alt: altOf(item, index),
-            caption: item.caption,
-            href: item.href,
-            fit,
-            lightbox: lightbox ? { id: lightboxId, index } : null,
-          };
-          return single ? <ImageWide {...shared} /> : <ImageSquare {...shared} />;
-        })}
-      </div>
-    )
-  }
+  <div class="relative">
+    {
+      items.length > 0 && (
+        <div class:list={["grid gap-1", single ? "grid-cols-1" : ["grid-cols-1", cols]]}>
+          {items.map((item, index) => {
+            const shared = {
+              image: item.image,
+              video: item.video,
+              alt: altOf(item, index),
+              caption: item.caption,
+              href: item.href,
+              fit,
+              lightbox: lightbox ? { id: lightboxId, index } : null,
+            };
+            return single ? <ImageWide {...shared} /> : <ImageSquare {...shared} />;
+          })}
+        </div>
+      )
+    }
 
-  {
-    cta?.label && cta?.href && (
-      <div class="absolute inset-x-0 bottom-0 h-2/3 flex items-end justify-center pb-8 md:pb-12 bg-linear-to-t from-background via-background/80 to-transparent pointer-events-none">
-        <Button
-          href={cta.href}
-          label={cta.label}
-          variant="compact"
-          icon="plus"
-          class="pointer-events-auto"
-        />
-      </div>
-    )
-  }
+    {
+      cta?.label && cta?.href && (
+        <div class="absolute inset-x-0 bottom-0 h-2/3 flex items-end justify-center pb-8 md:pb-12 bg-linear-to-t from-background via-background/80 to-transparent pointer-events-none">
+          <Button
+            href={cta.href}
+            label={cta.label}
+            variant="compact"
+            icon="plus"
+            class="pointer-events-auto"
+          />
+        </div>
+      )
+    }
+  </div>
+
+  <SectionAction link={link} heading={heading} />
 </section>
 
 {
